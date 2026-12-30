@@ -146,7 +146,7 @@ Engine 1.3-14. Every number in this section comes from the engine's own programs
 
 That gives about 3.5 % of the graphics chip's time back. Where the graphics chip is the limit, expect rendered FPS to rise by about as much, and no more. Making the 48 frames takes another 19 ms, and copying all 60 to the screen 6 ms.
 
-**Steady play acts earlier.** It used to wait until the game ran at under 60 % of its limit. Now it also reads the graphics time of each rendered frame and macOS's own thermal pressure. When the Mac is warm, the game is a tenth behind and frames take 15 % longer than they did at that level, it takes one small step. There are four steps instead of two, and from the second on the scaling gets cheaper too. A step that changes nothing is not followed by another for four minutes. The effect on speed in the game has not been measured.
+**Steady play acts earlier.** It used to wait until the game ran at under 60 % of its limit. Now it also reads the graphics time of each rendered frame and macOS's own thermal pressure. When the Mac is warm, the game is a tenth behind and frames take 15 % longer than they did at that level, it takes one small step. There are four steps instead of two, and from the second on the scaling gets cheaper too. A step that changes nothing is not followed by another until the Mac gets hotter. The effect on speed in the game has not been measured.
 
 **Figures kept apart.** The counter in the game shows the frames you see, the real ones, how many for each, and the time from the game's present to your screen. **Benchmark** shows rendered FPS, FPS on screen, 1% low, that delay, graphics time for each frame and heat.
 

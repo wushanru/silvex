@@ -22,9 +22,11 @@ final class SessionLog: @unchecked Sendable {
     private var saved: String?
     private var changes = [String]()
     private let place: URL
+    private let zone: TimeZone
 
-    init(folder: URL = SessionLog.folder) {
+    init(folder: URL = SessionLog.folder, zone: TimeZone = .autoupdatingCurrent) {
         place = folder
+        self.zone = zone
         if let last = Self.files(in:folder).last { saved = try? String(contentsOf:last,encoding:.utf8) }
     }
     private static func files(in folder: URL) -> [URL] {
@@ -60,9 +62,10 @@ final class SessionLog: @unchecked Sendable {
             } + Self.names
             start = []; end = []; warnings = []; counts = [:]; texts = [:]; shapes = [:]; minutes = []; changes = []; result = ""; saved = nil
             began = Date()
-            facts = [title + ", " + Self.stamp(began)] + lines.map(clean)
+            facts = [title + ", " + Self.stamp(began,zone)] + lines.map(clean)
             let name = DateFormatter()
             name.locale = Locale(identifier:"en_US_POSIX")
+            name.timeZone = zone
             name.dateFormat = "yyyy-MM-dd HH.mm.ss"
             file = place.appendingPathComponent(name.string(from:began) + ".txt")
         }
@@ -75,7 +78,7 @@ final class SessionLog: @unchecked Sendable {
     /// One line of the engine. Most are dropped before anything is copied or searched.
     func add(_ raw: String) {
         for dull in Self.dull where raw.contains(dull) { return }
-        var text = Self.bare(raw)
+        var text = Self.bare(raw,zone:zone)
         guard !text.isEmpty else { return }
         let warning = text.contains(" WARN ") || text.contains("ERROR") || text.contains("panic") || text.contains("unhandled exception")
         let shape = Self.shape(text)
@@ -192,8 +195,8 @@ final class SessionLog: @unchecked Sendable {
         for (regex,new) in words { result = regex.stringByReplacingMatches(in:result,range:NSRange(result.startIndex...,in:result),withTemplate:new) }
         return result
     }
-    /// Without colour codes, and with the time of day only.
-    static func bare(_ raw: String) -> String {
+    /// Without colour codes, and with the time of day only, in the zone of the header. The engine writes UTC.
+    static func bare(_ raw: String, zone: TimeZone = .autoupdatingCurrent) -> String {
         var out = String.UnicodeScalarView(), escape = false
         for scalar in raw.unicodeScalars {
             if escape { if (0x40...0x7E).contains(scalar.value), scalar != "[" { escape = false }; continue }
@@ -203,16 +206,32 @@ final class SessionLog: @unchecked Sendable {
         let text = String(out).trimmingCharacters(in:.whitespaces)
         // 2026-12-23T22:15:18.948397Z
         let head = Array(text.utf8.prefix(27))
-        guard head.count == 27, head[4] == 45, head[10] == 84, head[26] == 90 else { return text }
-        return String(text.dropFirst(11).prefix(8)) + text.dropFirst(27)
+        guard head.count == 27, head[4] == 45, head[10] == 84, head[26] == 90, let time = time(head,zone) else { return text }
+        return time + text.dropFirst(27)
+    }
+    /// HH:mm:ss in `zone` for a UTC stamp. By hand, not with a date formatter: this runs for every line that is looked at.
+    private static func time(_ stamp: [UInt8], _ zone: TimeZone) -> String? {
+        func number(_ from: Int,_ count: Int = 2) -> Int32? {
+            stamp[from..<from+count].reduce(Int32(0)) { sum,byte in sum.flatMap { (48...57).contains(byte) ? $0*10 + Int32(byte-48) : nil } }
+        }
+        guard let year = number(0,4), let month = number(5), let day = number(8), let hour = number(11), let minute = number(14), let second = number(17) else { return nil }
+        var parts = tm()
+        parts.tm_year = year - 1900; parts.tm_mon = month - 1; parts.tm_mday = day
+        parts.tm_hour = hour; parts.tm_min = minute; parts.tm_sec = second
+        // The whole date, not only the hour: summer time can begin or end during a session.
+        let utc = timegm(&parts), offset = zone.secondsFromGMT(for:Date(timeIntervalSince1970:TimeInterval(utc)))
+        let local = ((utc + offset) % 86_400 + 86_400) % 86_400
+        func two(_ n: Int) -> String { n < 10 ? "0\(n)" : "\(n)" }
+        return two(local/3600) + ":" + two(local/60%60) + ":" + two(local%60)
     }
     /// The same message with other numbers is the same message.
     static func shape(_ text: String) -> String {
         String(text.unicodeScalars.lazy.filter { $0.properties.isAlphabetic }.prefix(70).map(Character.init))
     }
-    private static func stamp(_ date: Date) -> String {
+    private static func stamp(_ date: Date,_ zone: TimeZone) -> String {
         let format = DateFormatter()
         format.locale = Locale(identifier:"en_US_POSIX")
+        format.timeZone = zone
         format.dateFormat = "yyyy-MM-dd HH:mm"
         return format.string(from:date)
     }

@@ -77,10 +77,12 @@ struct SteadyPlay: Equatable {
     /// The lowest graphics time of a frame seen at this level: what the Mac could do there.
     private var best: Double?
     private var sinceChange = 0, calm = 0, patience = 120
-    /// The first speed after the last step, until it is known what that step did, and the seconds without a further one.
+    /// The first speed after the last step, until it is known what that step did.
     private var judging = false
     private var first: Double?
-    private var rest = 0
+    /// The heat at which a step brought nothing. Only a hotter Mac gets another one for heat.
+    private var stuck: Warmth?
+    private struct Warmth: Equatable { var heat, pressure: Int }
 
     init(mode: Steadiness, own: World, limit: Int?, fills: Bool, fanless: Bool, scaling: Scaling = .metalfx) {
         self.mode = mode; self.own = own; self.limit = limit; self.fills = fills; self.scaling = scaling
@@ -128,7 +130,6 @@ struct SteadyPlay: Equatable {
         if now.pressed || (now.free.map { $0 < 7 } ?? false) { memoryLow = true }
         else if now.free.map({ $0 > 10 }) ?? true { memoryLow = false }
         sinceChange += 1
-        rest = max(0,rest - 1)
         if now.real > 0 {
             recent.append(now.real); if recent.count > 15 { recent.removeFirst() }
             if let ms = now.gpuTime, ms > 0 { times.append(ms); if times.count > 15 { times.removeFirst() } }
@@ -138,19 +139,21 @@ struct SteadyPlay: Equatable {
         let slower: Double? = times.count == 15 ? times.reduce(0,+) / 15 : nil
         if let slower { best = min(best ?? slower,slower) }
         let hot = now.heat != .nominal || now.pressure > 0
+        if !hot { stuck = nil }
         // A minute after a step for heat: when the speed neither rose nor fell, the step changed nothing. The next one would
-        // empty the world for no gain, so it waits four minutes. When the speed still falls, it does not.
+        // empty the world for no gain, so none follows at this heat. When the speed still falls, one does.
         if judging, first == nil { first = mean }
         if judging, let was = first, sinceChange >= 60 {
-            if (was*0.92...was*1.03).contains(mean) { rest = 240 }
+            if (was*0.92...was*1.03).contains(mean) { stuck = Warmth(heat:now.heat.rawValue,pressure:now.pressure) }
             judging = false; first = nil
         }
         // Early: the Mac is warm, falls behind, and each frame takes the graphics chip longer than it did at this level.
         // Late: it is much too slow already, whatever the reason.
         let losing = mean < goal * 0.9 && (slower.flatMap { ms in best.map { ms > $0 * 1.15 } } ?? false)
         let lost = mean < goal * 0.6
+        let hotter = stuck.map { now.heat.rawValue > $0.heat || now.pressure > $0.pressure } ?? true
         // One step lighter, then time to see what it did. Memory comes back slowly, so that one waits longer.
-        if level < Self.highest, sinceChange >= 25, (memoryLow && sinceChange >= 60) || (hot && !judging && rest == 0 && (lost || losing)) {
+        if level < Self.highest, sinceChange >= 25, (memoryLow && sinceChange >= 60) || (hot && !judging && hotter && (lost || losing)) {
             let forHeat = !memoryLow
             change(to:level + 1)
             judging = forHeat

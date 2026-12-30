@@ -1168,7 +1168,8 @@ import Foundation
     }
     static func logTests(_ root: URL) throws {
         let folder = root.appendingPathComponent("Logs")
-        let log = SessionLog(folder:folder)
+        // A fixed zone, so that the times below are the same on every Mac.
+        let log = SessionLog(folder:folder,zone:TimeZone(secondsFromGMT:-3*3600)!)
         precondition(log.isEmpty && log.report().isEmpty && log.short().isEmpty && log.recent().isEmpty)
         func begin() { log.begin("Game",facts:["Silvex 2.1","Owner Test Person"],game:"/Users/tester/Downloads/G"+"TA.6.Copy/My Game/secret_title.exe",home:"/Users/tester",user:"tester",person:"Test Person") }
         begin()
@@ -1181,7 +1182,7 @@ import Foundation
         log.add("win"+"mac_metal: frame generation makes no frame: no drawable for a made frame")
         log.add("engine: unhandled exception 0x80000003")
         let live = log.report()
-        precondition(live.contains("still running") && live.contains("22:15:18  INFO silvex_gpu::metal opened <game folder>\\data.rpf"),live)
+        precondition(live.contains("still running") && live.contains("19:15:18  INFO silvex_gpu::metal opened <game folder>\\data.rpf"),live)
         log.finish("Failed: The game stopped at /Users/tester/x")
         log.add("too late")
         log.flush()
@@ -1189,7 +1190,7 @@ import Foundation
         for word in ["tester","Test Person","secret_title","rock"+"star","The"+"ft","G"+"TA","g"+"ta6","example.com","win"+"mac","WIN"+"MAC","pace32","FPS_SAMPLE","\u{1B}","too late"] {
             precondition(!text.lowercased().contains(word.lowercased()),word)
         }
-        precondition(text.contains("5000x 22:15:19  WARN") && text.contains("Failed: The game stopped at ~/x after") && text.contains("unhandled exception 0x80000003"))
+        precondition(text.contains("5000x 19:15:19  WARN") && text.contains("Failed: The game stopped at ~/x after") && text.contains("unhandled exception 0x80000003"))
         precondition(text.contains("  8.0 rendered   48.0 shown  longest gap  200 ms  hot, GPU 60 %") && text.contains("(40 after the tenth left out)"))
         precondition(text.contains("\n\nChanges\n") && text.contains(" s  silvex_metal: frame generation makes no frame"))
         precondition(text.utf8.count <= SessionLog.limit)
@@ -1201,6 +1202,14 @@ import Foundation
         log.save(); log.flush()
         let kept = try FileManager.default.contentsOfDirectory(atPath:folder.path)
         precondition(kept.count == 10)
+        // The engine writes UTC, the log has the time of the header, also past midnight and when summer time changes.
+        func time(_ stamp: String,_ zone: String) -> String { SessionLog.bare(stamp + " WARN x",zone:TimeZone(identifier:zone)!) }
+        for (stamp,zone,local) in [("2026-12-30T02:51:12.000000Z","America/Sao_Paulo","23:51:12"),("2026-12-30T03:00:00.000000Z","America/Sao_Paulo","00:00:00"),
+                                   ("2026-12-29T23:30:05.000000Z","Asia/Kolkata","05:00:05"),
+                                   ("2026-03-08T06:59:59.000000Z","America/New_York","01:59:59"),("2026-03-08T07:00:00.000000Z","America/New_York","03:00:00")] {
+            precondition(time(stamp,zone) == local + " WARN x",time(stamp,zone))
+        }
+        precondition(time("2026-12-30Txx:51:12.000000Z","UTC") == "2026-12-30Txx:51:12.000000Z WARN x")
         // A real session, when there is one to try it on.
         if let path = ProcessInfo.processInfo.environment["SILVEX_TEST_LOG"], let exe = ProcessInfo.processInfo.environment["SILVEX_TEST_EXE"] {
             let real = SessionLog(folder:root.appendingPathComponent("Real logs"))
@@ -1338,7 +1347,8 @@ import Foundation
         // A step that does not help is not followed by more of them, except for memory.
         p = plan(); early(&p,40,12,60); early(&p,250,6,90)
         precondition(p.level == 2,"\(p.level)")
-        early(&p,200,6,90); precondition(p.level == 3)
+        early(&p,900,6,90); precondition(p.level == 2,"Nor later, at the same heat: \(p.level)")
+        early(&p,90,6,90,pressure:2); precondition(p.level == 3,"A hotter Mac gets the next one")
         feed(&p,30,6,.fair,free:5); precondition(p.level == 4 && p.world == .init(view:20,traffic:0,crowds:5))
         feed(&p,200,6,.serious,free:5); precondition(p.level == SteadyPlay.highest && p.rate == 12)
         // While the speed still falls, the next one comes after a minute.
