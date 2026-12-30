@@ -111,7 +111,7 @@ Steam gives the Mac a virtual controller, which the engine used to leave out. We
 
 Open **Mods** and drop a `.zip`, `.7z` or `.rar` on the page, just as you downloaded it. Silvex takes the plugin and its settings out of it, puts them in a folder of its own and loads them when the game starts.
 
-<p align="center"><img src="mods-page.png" width="480" alt="The Mods page with one mod switched on"></p>
+<p align="center"><img src="mods-page.png" width="480" alt="The Mods page with a place to drop a mod"></p>
 
 - **Works:** plugins as `.dll` or `.asi`, also ones made for ViceHook. When a download brings ViceHook, Silvex keeps the newest one and loads it when a mod needs it.
 - **Does not work:** mods that replace files inside the game (`.rpf`), and ones for Windows graphics such as ReShade.
