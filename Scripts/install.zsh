@@ -51,9 +51,9 @@ if [[ ! -e "$root" ]]; then
     fail 'Could not download the engine source from GitHub. Check your connection and retry.'
   git -C "$tmp" checkout --quiet --detach "$pin"
   step "Applying controls and graphics patches"
-  git -C "$tmp" apply --whitespace=error "$here/managed.patch"
+  git -C "$tmp" apply --whitespace=error "$here/Patches/managed.patch"
   # audio.patch holds two Wine patches, whose blank context lines end in a space.
-  for name in $stack_order; do git -C "$tmp" apply --whitespace=nowarn "$here/$name.patch"; done
+  for name in $stack_order; do git -C "$tmp" apply --whitespace=nowarn "$here/Patches/$name.patch"; done
   touch "$tmp/.silvex-managed"
   mv "$tmp" "$root"
   tmp=''
@@ -69,7 +69,7 @@ changed='Engine source changed. Move the Engines folder aside before reinstallin
 (
   export GIT_INDEX_FILE="$scratch/rest"
   git -C "$root" read-tree "$pin"
-  git -C "$root" apply --cached "$here/managed.patch"
+  git -C "$root" apply --cached "$here/Patches/managed.patch"
   others=(${(f)"$(git -C "$root" diff --name-only --)"})
   others=(${others:|stack_files})
   (( $#others == 0 ))
@@ -81,7 +81,7 @@ case "$stack_state" in
     (
       export GIT_INDEX_FILE="$scratch/new"
       git -C "$root" read-tree "$pin"
-      for name in $stack_order; do git -C "$root" apply --cached --whitespace=nowarn "$here/$name.patch"; done
+      for name in $stack_order; do git -C "$root" apply --cached --whitespace=nowarn "$here/Patches/$name.patch"; done
       git -C "$root" checkout-index --force -- $stack_files
     )
     stack_scan "$root" "$scratch/after"

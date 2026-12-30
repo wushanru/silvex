@@ -6,7 +6,7 @@ here=$(cd "$(dirname "$0")" && pwd -P)
 launcher="$here/Play Silvex.command"
 pin=c5e5aa9f6ff596ead3bf9637c83151fe4a88ffa1
 old=winmac Old=WinMac # what the first engine calls its files and settings, and what later ones did before 1.3-33
-source_dir=${SVX_ROOT:-"$here/../$Old-16GB"}
+source_dir=${SVX_ROOT:-"$here/../../$Old-16GB"}
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/wasd-check.XXXXXXXX")
 tmp=$(cd "$tmp" && pwd -P)
 trap 'rm -rf -- "$tmp"' EXIT
@@ -24,8 +24,8 @@ order=(wasd shader-progress studio metal-cache performance audio smooth)
 says() { "$launcher" --check > "$tmp/said" 2>&1 || true; grep -q -- "$1" "$tmp/said" || { echo "Expected: $1" >&2; exit 1; }; }
 says 'no Silvex patches yet'
 for p in "${order[@]}"; do
-  git -C "$SVX_ROOT" apply --check --whitespace=nowarn "$here/$p.patch"
-  git -C "$SVX_ROOT" apply --whitespace=nowarn "$here/$p.patch"
+  git -C "$SVX_ROOT" apply --check --whitespace=nowarn "$here/Patches/$p.patch"
+  git -C "$SVX_ROOT" apply --whitespace=nowarn "$here/Patches/$p.patch"
   case "$p" in
     wasd) says 'Only the keyboard patch' ;;
     smooth) says 'Patch and profiles checked' ;;
@@ -40,9 +40,9 @@ for f in $(git -C "$SVX_ROOT" diff --name-only) tools/macos/patches/coreaudio-ou
   cp -p "$tmp/kept" "$SVX_ROOT/$f"
 done
 # The documented way back leaves the stock source, and the patches go in again.
-for p in smooth audio performance metal-cache studio shader-progress wasd; do git -C "$SVX_ROOT" apply --reverse --whitespace=nowarn "$here/$p.patch"; done
+for p in smooth audio performance metal-cache studio shader-progress wasd; do git -C "$SVX_ROOT" apply --reverse --whitespace=nowarn "$here/Patches/$p.patch"; done
 [[ -z $(git -C "$SVX_ROOT" status --porcelain) ]]
-for p in "${order[@]}"; do git -C "$SVX_ROOT" apply --whitespace=nowarn "$here/$p.patch"; done
+for p in "${order[@]}"; do git -C "$SVX_ROOT" apply --whitespace=nowarn "$here/Patches/$p.patch"; done
 "$launcher" --check
 if "$launcher" --check-runtime >/dev/null 2>&1; then
   echo 'Missing runtime was accepted' >&2
@@ -353,7 +353,7 @@ if git -C "$here" rev-parse -q --verify 'v1.0.1^{commit}' >/dev/null 2>&1; then
   mkdir -p "$managed/target/wineprefix-play"
   echo saved > "$managed/target/wineprefix-play/original"
   for last in shader-progress studio metal-cache performance audio smooth; do
-    for p in smooth audio performance metal-cache studio shader-progress wasd; do git -C "$managed" apply --reverse --whitespace=nowarn "$here/$p.patch"; done
+    for p in smooth audio performance metal-cache studio shader-progress wasd; do git -C "$managed" apply --reverse --whitespace=nowarn "$here/Patches/$p.patch"; done
     for p in "${order[@]}"; do git -C "$managed" apply --whitespace=nowarn "$tmp/published/$p.patch"; [[ "$p" != "$last" ]] || break; done
     if [[ "$last" == studio ]]; then
       if SVX_ROOT="$managed" "$launcher" --check >/dev/null 2>&1; then echo '2.0.0 Metal bridge accepted without update' >&2; exit 1; fi
@@ -381,8 +381,8 @@ if "$install" --prepare >/dev/null 2>&1; then
   exit 1
 fi
 grep -q 'edited locally' "$managed/setup.sh"
-for p in smooth audio performance metal-cache studio shader-progress wasd; do git -C "$SVX_ROOT" apply --reverse --whitespace=nowarn "$here/$p.patch"; done
-git -C "$SVX_ROOT" apply "$here/wasd-v1.1.patch"
+for p in smooth audio performance metal-cache studio shader-progress wasd; do git -C "$SVX_ROOT" apply --reverse --whitespace=nowarn "$here/Patches/$p.patch"; done
+git -C "$SVX_ROOT" apply "$here/Patches/wasd-v1.1.patch"
 "$launcher" --check-runtime
 if SILVEX_FULLSCREEN=1 "$launcher" --check-runtime >/dev/null 2>&1; then
   echo 'Fullscreen enabled on an old patch' >&2

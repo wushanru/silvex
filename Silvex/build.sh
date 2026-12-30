@@ -15,7 +15,8 @@ mkdir -p "$res" "$(dirname "$bin")"
 cp Info.plist "$app/Contents/"
 mkdir "$res/Assets"
 cp Assets/* "$res/Assets/"
-cp "$root/Play Silvex.command" "$root/stack.zsh" "$root/wasd.patch" "$root/wasd-v1.1.patch" "$root/shader-progress.patch" "$root/managed.patch" "$root/studio.patch" "$root/metal-cache.patch" "$root/performance.patch" "$root/audio.patch" "$root/smooth.patch" "$root/install.zsh" "$root/engine.zsh" "$root/NOTICE" "$root/LICENSE" "$res/"
+cp "$root/Scripts/Play Silvex.command" "$root/Scripts/"{stack,install,engine}.zsh "$root/NOTICE" "$root/LICENSE" "$res/"
+cp -R "$root/Scripts/Patches" "$res/"
 # ENGINE_DIR: what Engine/pack.py made. Without it, Silvex builds the engine on the user's Mac.
 if [[ -n ${ENGINE_DIR:-} ]]; then
     [[ $(shasum -a 256 < "$ENGINE_DIR/Engine.tar.xz") == "$(sed -n 's/^sha256=//p' "$ENGINE_DIR/Engine.txt")  -" ]]
@@ -23,7 +24,7 @@ if [[ -n ${ENGINE_DIR:-} ]]; then
 fi
 swiftc -O -parse-as-library -swift-version 5 -target arm64-apple-macos15.0 \
     -module-cache-path "$out/ModuleCache" \
-    App.swift Language.swift AppInstall.swift Updates.swift Mods.swift ModsPage.swift SaveFiles.swift SavesPage.swift SelfUpdate.swift Profiles.swift OwnKeys.swift OwnKeysView.swift Performance.swift PerformanceView.swift Controllers.swift Studio.swift Core.swift Running.swift Log.swift SteadyPlay.swift Share.swift Space.swift SpaceView.swift Installer.swift Shaders.swift Store.swift OpenApps.swift OpenAppsView.swift SetupProgress.swift ProgressViews.swift Artwork.swift Stickers.swift Finding.swift Ready.swift SearchPanel.swift ActivityPage.swift Style.swift ShaderViews.swift Dashboard.swift Sidebar.swift HomePage.swift ControlsPage.swift SetupPage.swift GuideView.swift Earlier.swift EarlierView.swift -o "$bin"
+    Source/*/*.swift -o "$bin"
 # Names of the code, for debuggers only.
 strip -x "$bin"
 "$bin" --artwork "$build/previews"

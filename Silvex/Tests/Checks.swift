@@ -19,7 +19,7 @@ import Foundation
         try progressTests(base)
         try performanceTests(base)
         try restoreTests(base)
-        try seriesXTests()
+        try largeOutputTests()
         longSessionTests()
         try rayTests()
         try shortCodeTests()
@@ -514,7 +514,7 @@ import Foundation
         var world = Graphics(preset:7)
         precondition(world.viewPercent == 50 && world.trafficPercent == 35 && world.waterLevel == 0 && Graphics(preset:8).waterLevel == 0 && Graphics(preset:9).waterLevel == 0)
         // No choice may ask for a picture the game cannot start with.
-        for output in Output.allCases where !output.seriesX { for level in 0...2 {
+        for output in Output.allCases where !output.largeOutput { for level in 0...2 {
             var big = Graphics(preset:9,output:output,scale:100); big.water = level
             let pixels = Double(big.percent)/100*Double(output.width) * Double(big.percent)/100*Double(output.rawValue)
             precondition(pixels <= (level == 2 ? 1200*672:1280*720), "\(output) \(level) \(big.percent)")
@@ -544,10 +544,10 @@ import Foundation
         print("PASS · automatic graphics with overrides, water, world, the last session and open apps")
     }
 
-    static func seriesXTests() throws {
-        let able = Graphics.supportsSeriesX
-        defer { Graphics.supportsSeriesX = able }
-        Graphics.supportsSeriesX = true
+    static func largeOutputTests() throws {
+        let able = Graphics.supportsLargeOutput
+        defer { Graphics.supportsLargeOutput = able }
+        Graphics.supportsLargeOutput = true
         var g = Graphics(preset:7,output:.full,scale:45)
         g.show(.uhd)
         precondition(g.scale == nil && g.percent == 58 && g.most == 66)
@@ -563,8 +563,8 @@ import Foundation
         precondition(kept == g)
         let old = try JSONDecoder().decode(Graphics.self,from:Data(#"{"preset":7,"output":1080,"scale":59}"#.utf8))
         precondition(old.output == .full && old.scale == 59 && old.upscalerMode == nil)
-        // A choice from another Mac never starts Series X here.
-        Graphics.supportsSeriesX = false
+        // A choice from another Mac never starts the large profile here.
+        Graphics.supportsLargeOutput = false
         env = g.environment
         precondition(env["SILVEX_OUTPUT"] == "1920x1080" && env["SILVEX_UPSCALER_MODE"] == nil && Int(env["SILVEX_SCALE"]!)! <= 66)
         print("PASS · 1440p and 4K: render limits, saved settings, Macs that cannot run them")
@@ -795,13 +795,13 @@ import Foundation
         try fm.createDirectory(at:folder,withIntermediateDirectories:true)
         func write(_ macOS: String) throws { try Data("version=1.2-1\nmacos=\(macOS)\nfiles=3\nsha256=\(String(repeating:"a",count:64))\n".utf8).write(to:folder.appendingPathComponent("Engine.txt")) }
         // stack.zsh and the app spell the engine's own names once each, and have to agree.
-        let stack = try String(contentsOfFile:"../stack.zsh",encoding:.utf8).components(separatedBy:"\n")
+        let stack = try String(contentsOfFile:"../Scripts/stack.zsh",encoding:.utf8).components(separatedBy:"\n")
         func spelled(_ name: String) -> String { stack.first { $0.hasPrefix(name+"=") }.map { String($0.dropFirst(name.count+1)) } ?? "" }
         let shared = spelled("old_folder"), own = spelled("own_folder")
         precondition(shared == EngineName.folderBefore && spelled("old_name") == EngineName.fileBefore && own == EngineName.folder && spelled("own_name") == EngineName.file)
         precondition(EngineName.handed(["SVX_ONE_PAD":"1","SILVEX_MODS":"m"]) == [EngineName.fileBefore.uppercased()+"_ONE_PAD":"1","SILVEX_MODS":"m"])
         func named(_ script: String) throws -> String {
-            let text = try String(contentsOfFile:"../"+script,encoding:.utf8)
+            let text = try String(contentsOfFile:"../Scripts/"+script,encoding:.utf8)
             return try text.components(separatedBy:"\n").first { $0.hasPrefix("root=\"$parent/") }.map { String($0.dropFirst(14).prefix { $0 != "\"" }).replacingOccurrences(of:"$old_folder",with:shared).replacingOccurrences(of:"$own_folder",with:own) } ?? { throw Problem("No folder in "+script) }()
         }
         try Data([1]).write(to:folder.appendingPathComponent("Engine.tar.xz"))
@@ -934,9 +934,11 @@ import Foundation
         let name = "Win" + "Mac"
         let phrases = try String(contentsOf:URL(fileURLWithPath:"Assets/Languages.txt"),encoding:.utf8)
         precondition(!phrases.contains(name))
-        for file in try fm.contentsOfDirectory(atPath:".") where file.hasSuffix(".swift") {
-            for line in try String(contentsOfFile:file,encoding:.utf8).components(separatedBy:"\n") where line.lowercased().contains(name.lowercased()) || line.contains("EngineName.folder") {
-                let spelled = file == "Core.swift" && line.hasPrefix("    static let f")
+        let sources = try fm.subpathsOfDirectory(atPath:"Source").filter { $0.hasSuffix(".swift") }
+        precondition(sources.count > 40)
+        for file in sources {
+            for line in try String(contentsOfFile:"Source/"+file,encoding:.utf8).components(separatedBy:"\n") where line.lowercased().contains(name.lowercased()) || line.contains("EngineName.folder") {
+                let spelled = file == "Play/Core.swift" && line.hasPrefix("    static let f")
                 let internalUse = !line.lowercased().contains(name.lowercased()) && ["Engines/\\(","building \\(","replacingOccurrences"].contains { line.contains($0) }
                 precondition(spelled || internalUse,"\(file): \(line)")
             }

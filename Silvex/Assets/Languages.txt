@@ -1062,15 +1062,15 @@ Détail de l’eau
 물 디테일
 Detalle del agua
 
-The game's own water for Series S
-游戏自带的 Series S 水面
-Вода игры для Series S
-ماء اللعبة الأصلي لـ Series S
-L’eau d’origine du jeu pour Series S
-Series S के लिए गेम का अपना पानी
-Series S 用の、ゲーム本来の水
-Series S용 게임 기본 물
-El agua original del juego para Series S
+The game's own standard water
+游戏自带的标准水面
+Обычная вода игры
+ماء اللعبة الأصلي العادي
+L’eau standard du jeu
+गेम का अपना सामान्य पानी
+ゲーム本来の標準の水
+게임 기본 물
+El agua estándar del juego
 
 Larger waves and a finer surface
 更大的波浪和更细腻的水面
@@ -8112,15 +8112,15 @@ Otra copia de Silvex está ejecutando un juego o una instalación. Ciérrala pri
 1440p와 4K에는 24GB 메모리와 M3 Pro 이상이 필요합니다
 1440p y 4K necesitan 24 GB de memoria y un M3 Pro o mejor
 
-Runs the game as on a Series X console. Needs more memory and runs warmer
-以 Series X 的方式运行游戏。需要更多内存，发热也更多
-Запускает игру как на Series X. Нужно больше памяти, и Mac греется сильнее
-يشغّل اللعبة كما على Series X. يحتاج ذاكرة أكثر ويسخن أكثر
-Le jeu tourne comme sur une Series X. Demande plus de mémoire et chauffe plus
-गेम Series X की तरह चलता है। ज़्यादा मेमोरी लगती है और Mac ज़्यादा गर्म होता है
-Series X と同じ形で動かします。メモリを多く使い、熱くなります
-Series X처럼 게임을 실행합니다. 메모리를 더 쓰고 더 뜨거워집니다
-Ejecuta el juego como en una Series X. Necesita más memoria y calienta más
+Runs the game with its largest picture. Needs more memory and runs warmer
+以最大画面运行游戏。需要更多内存，发热也更多
+Запускает игру с самой большой картинкой. Нужно больше памяти, и Mac греется сильнее
+يشغّل اللعبة بأكبر صورة. يحتاج ذاكرة أكثر ويسخن أكثر
+Le jeu tourne avec sa plus grande image. Demande plus de mémoire et chauffe plus
+गेम सबसे बड़ी तस्वीर के साथ चलता है। ज़्यादा मेमोरी लगती है और Mac ज़्यादा गर्म होता है
+いちばん大きな画面で動かします。メモリを多く使い、熱くなります
+가장 큰 화면으로 게임을 실행합니다. 메모리를 더 쓰고 더 뜨거워집니다
+Ejecuta el juego con su imagen más grande. Necesita más memoria y calienta más
 
 Upscaler mode
 放大模式

@@ -8,7 +8,7 @@ here=${0:A:h}
 [[ -f "$here/stack.zsh" ]] || { print -ru2 -- 'stack.zsh is missing. Download Silvex again and keep its files together.'; exit 1 }
 source "$here/stack.zsh"
 take_names
-engine=${SVX_ROOT:-"$here/../$old_folder-16GB"}
+engine=${SVX_ROOT:-"$here/../../$old_folder-16GB"}
 engine=${engine:A}
 names_of "$engine"
 next=0
@@ -37,8 +37,8 @@ controls() {
   If the mode is wrong, release W and S, then tap G to switch controls only.
   Y sends the controller button without changing modes.
 
-  Gaadi mein baithne ke liye F dabao, phir W pakdo.
-  Agar paidal ho aur DRIVE dikh raha hai, G dabao.
+  To get into a car, press F, then hold W.
+  On foot while it still says DRIVE, press G.
 
 KEYS
 }
@@ -64,7 +64,7 @@ most_scale() {
   case "$1" in
     1920x1080) if (( $2 == 2 )); then print 62; else print 66; fi ;;
     1664x936) if (( $2 == 2 )); then print 71; else print 76; fi ;;
-    # The Series X profile sets more aside: up to 2560 x 1440 rendered.
+    # The large profile sets more aside: up to 2560 x 1440 rendered.
     2560x1440) print 100 ;;
     3840x2160) print 66 ;;
     *) if (( $2 == 2 )); then print 92; else print 100; fi ;;
@@ -177,7 +177,7 @@ preset() {
   print -r -- "$choice  output=$output  scale=$scale  $quality  $fx  FG=$fg  sharpness=${SVX_METALFX_SHARPNESS:-auto}"
 }
 
-# The 1.3 engine draws the game's own Series S picture, so a preset only chooses how many
+# The 1.3 engine draws the game's own standard picture, so a preset only chooses how many
 # pixels are rendered, how far the world is drawn and how many frames are shown.
 preset_next() {
   local choice=$1 scale fg=2 draw=0.70 traffic=0.50 crowd=0.50 rate=0 hd=1 water=0 name value
@@ -230,7 +230,7 @@ preset_next() {
     printf -v value '%d.%02d' $(( value / 100 )) $(( value % 100 ))
     case "$name" in DRAW) draw=$value ;; TRAFFIC) traffic=$value ;; CROWD) crowd=$value ;; esac
   done
-  # Water. 0 is the picture the game has on Series S. 1 and 2 raise the game's own wave and surface levels.
+  # Water. 0 is the picture the game has by itself. 1 and 2 raise the game's own wave and surface levels.
   case "${SILVEX_WATER:-$water}" in
     0) unset SVX_WATER_WAVES SVX_WATER_TESSELLATION ;;
     1) export SVX_WATER_WAVES=2 SVX_WATER_TESSELLATION=1 ;;
@@ -275,7 +275,7 @@ preset_next() {
     value=SILVEX_$name; [[ "${(P)value:-0}" == [01] ]] || fail 'Invalid picture setting.'
   done
   export SVX_MOTION_BLUR="${SILVEX_MOTION_BLUR:-0}" SVX_AIM_VIGNETTE="${SILVEX_AIM_SHADE:-0}"
-  # The game's own quality levels above Series S.
+  # The game's own quality levels above its standard ones.
   case "${SILVEX_PLANTS:-0}" in
     0) unset SVX_TREE_QUALITY SVX_SEE_THROUGH_SHADOWS SVX_GRASS_SHADOWS SVX_IMPOSTER_QUALITY ;;
     1) export SVX_TREE_QUALITY=1 SVX_SEE_THROUGH_SHADOWS=1 SVX_GRASS_SHADOWS=1 SVX_IMPOSTER_QUALITY=1 ;;
@@ -310,7 +310,7 @@ preset_next() {
   fi
   unset SVX_UPSCALER_MODE SVX_RENDER_SCALE SVX_RENDER_SIZE SVX_FRAME_RATE SVX_VIRTUAL_4K_UI SVX_DSTORAGE_MEMCACHE_MB
   if (( series_x )); then
-    # 1440p and 4K: the engine's own Series X profile (tools/macos/sets/m4max-seriesx.txt). What is set here wins over it.
+    # 1440p and 4K: the engine's own large profile (tools/macos/sets/m4max-seriesx.txt). What is set here wins over it.
     export SVX_SET=m4max-seriesx SVX_CONSOLE=series-x SVX_VIRTUAL_4K_UI=0
     if [[ "$output" == 2560x1440 ]]; then SVX_VIRTUAL_4K_UI=1; fi
     # The way into MetalFX. FSR and the others take its place later, inside the engine: any other word here and
@@ -674,7 +674,7 @@ every_shader() {
   mark="$cache/.every-shader-$(<"$engine/.silvex-prebuilt")" 2>/dev/null || return 0
   # Ray tracing uses shaders of its own, so they are made once as well.
   if [[ "${RAYS:-0}" == 1 ]]; then mark+=-rays; fi
-  # So does the Series X profile, which translates them another way.
+  # So does the large profile, which translates them another way.
   if [[ "${SVX_CONSOLE:-}" == series-x ]]; then mark+=-x; fi
   [[ ! -e "$mark" ]] || return 0
   # About 4 GB on a new installation, and the game needs room of its own.

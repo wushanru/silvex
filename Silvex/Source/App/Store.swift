@@ -301,7 +301,7 @@ enum Session {
         guard !locked else { return }
         do {
             var new = try SharedSetup.find(field.stringValue)
-            if !Graphics.supportsSeriesX { new.graphics = new.graphics.onSeriesS }
+            if !Graphics.supportsLargeOutput { new.graphics = new.graphics.standardOutput }
             guard confirm("Use these settings?",new.summary + "\nThey replace your graphics settings. You can undo this on the Graphics page.",button:"Use Settings") else { return }
             use(new)
         } catch { problem = error.localizedDescription }

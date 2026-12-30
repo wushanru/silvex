@@ -8,8 +8,8 @@ enum Output: Int, Codable, CaseIterable {
     var width: Int { rawValue * 16 / 9 }
     var dimensions: String { "\(width)x\(rawValue)" }
     var name: String { self == .uhd ? "4K" : "\(rawValue)p" }
-    /// Past 1080p the game runs as on a Series X console, which has more memory for its pictures.
-    var seriesX: Bool { self == .qhd || self == .uhd }
+    /// Past 1080p the game runs in its larger profile, which sets more memory aside for its pictures.
+    var largeOutput: Bool { self == .qhd || self == .uhd }
     var lower: Output { Self.allCases.last { $0.rawValue < rawValue } ?? self }
 }
 
@@ -61,7 +61,7 @@ struct Graphics: Codable, Equatable {
     var multiplier: Int?
     // MetalFX enlarges the finished picture to the screen's own pixels. On unless turned off.
     var sharpScreen: Bool?
-    // 0 is the game's own Series S water, 2 its most detailed. Nil is 0.
+    // 0 is the game's own standard water, 2 its most detailed. Nil is 0.
     var water: Int?
     // The player's own numbers in percent of what the game itself would do. Nil follows the world detail.
     var viewDistance: Int?
@@ -77,7 +77,7 @@ struct Graphics: Codable, Equatable {
     var screenBlur: Bool?
     var darkCorners: Bool?
     var heatHaze: Bool?
-    // The game's own quality levels above Series S. Off unless turned on.
+    // The game's own quality levels above its standard ones. Off unless turned on.
     var richPlants: Bool?
     var richLight: Bool?
     // How the finished picture is enlarged to the display. Nil is Edge.
@@ -91,8 +91,8 @@ struct Graphics: Codable, Equatable {
     // How large the game renders at 1440p and 4K. Nil is Balanced.
     var upscalerMode: UpscalerMode?
     var mode: UpscalerMode { upscalerMode ?? .balanced }
-    /// 1440p and 4K need an M3 Pro or better with 24 GB. The engine's Series X profile was measured on an M4 Max and an M5 Pro.
-    static var supportsSeriesX = Hardware.memory >= 24
+    /// 1440p and 4K need an M3 Pro or better with 24 GB. The engine's large profile was measured on an M4 Max and an M5 Pro.
+    static var supportsLargeOutput = Hardware.memory >= 24
         && ["Pro", "Max", "Ultra"].contains(where: Hardware.chip.contains)
         && (MTLCreateSystemDefaultDevice()?.supportsFamily(.apple9) == true)
     // AMD's CAS sharpening on the finished picture, before the made frames. Off unless turned on.
@@ -229,10 +229,10 @@ struct Graphics: Codable, Equatable {
     /// Balanced on a Mac without a fan. The CPU holds the frame back there, so a finer picture costs nothing measurable:
     /// 50 % with less sharpening keeps hair and leaves free of speckles.
     var finer: Bool { finished && base.id == 7 }
-    var percent: Int { min(most, max(frames > 2 ? 45 : 33, scale ?? (output.seriesX ? mode.scalePercent : finer ? 50 : base.scale))) }
+    var percent: Int { min(most, max(frames > 2 ? 45 : 33, scale ?? (output.largeOutput ? mode.scalePercent : finer ? 50 : base.scale))) }
     /// 3x and 4x need a picture of 43 % of the output's height or more, which 45 % is the first to reach at 1080p.
     /// The game stops itself at the start when the picture it renders does not fit the memory it sets aside.
-    /// Measured: about 1280 × 720 fits on Series S, and 1184 × 672 with Ultra water. Series X: 2560 × 1440, the engine's own limit.
+    /// Measured: about 1280 × 720 fits in the standard profile, and 1184 × 672 with Ultra water. The large one: 2560 × 1440, the engine's own limit.
     var most: Int {
         switch output {
         case .uhd: return 66
@@ -278,21 +278,21 @@ struct Graphics: Codable, Equatable {
     }
     /// A render scale chosen for 1080p says nothing about 4K, and the other way round.
     mutating func show(_ size: Output) {
-        if size.seriesX != output.seriesX { scale = nil; upscalerMode = nil }
+        if size.largeOutput != output.largeOutput { scale = nil; upscalerMode = nil }
         output = size
     }
     /// The same settings where 1440p and 4K cannot run: 1080p in their place.
-    var onSeriesS: Graphics {
-        guard output.seriesX else { return self }
+    var standardOutput: Graphics {
+        guard output.largeOutput else { return self }
         var g = self
         g.output = .full; g.upscalerMode = nil
         return g
     }
     var environment: [String:String] {
         // The saved choice may come from another Mac.
-        if output.seriesX && !Self.supportsSeriesX { return onSeriesS.environment }
+        if output.largeOutput && !Self.supportsLargeOutput { return standardOutput.environment }
         var env = ["SILVEX_OUTPUT":output.dimensions, "SILVEX_FG":fg ? "1":"0"]
-        if output.seriesX {
+        if output.largeOutput {
             env["SILVEX_UPSCALER_MODE"] = mode.rawValue
             if scale != nil { env["SILVEX_SCALE"] = String(percent) }
         } else {

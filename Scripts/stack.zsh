@@ -70,13 +70,13 @@ stack_scan() {
   git -C "$root" read-tree "$stack_base" || return 1
   if [[ "$now" == "$(git -C "$root" write-tree)" ]]; then stack_state=stock; return 0; fi
   # wasd-v1.1 is the first release's keyboard patch, on its own or with the shader count.
-  git -C "$root" apply --cached --whitespace=nowarn "$here/wasd-v1.1.patch" || return 1
+  git -C "$root" apply --cached --whitespace=nowarn "$here/Patches/wasd-v1.1.patch" || return 1
   if [[ "$now" == "$(git -C "$root" write-tree)" ]]; then stack_state=legacy; return 0; fi
   git -C "$root" read-tree "$stack_base" || return 1
   local -i at=0 found=0
   for name in $stack_order; do
     at+=1
-    git -C "$root" apply --cached --whitespace=nowarn "$here/$name.patch" || return 1
+    git -C "$root" apply --cached --whitespace=nowarn "$here/Patches/$name.patch" || return 1
     tree=$(git -C "$root" write-tree) || return 1
     if [[ "$now" == "$tree" ]]; then found=$at; fi
   done

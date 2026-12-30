@@ -2,12 +2,12 @@ Silvex
 Copyright (C) 2026 Sidharth S (@zidhuship)
 
 Portions copyright (C) 2026 Raj Aryan (@rajaryan2204)
-Portions copyright (C) 2026 Texasforever48 (@Texasforever48), pull requests 10, 12 and 13
+Portions copyright (C) 2026 Texasforever48 (@Texasforever48), pull requests 10, 12, 13 and 16
 Portions copyright (C) 2026 SCP2609 (@SCP2609), engine settings from pull request 14
 Portions copyright (C) 2026 Matheus Lopes (@inolopesm), pull requests 17, 18 and 19
 Portions copyright (C) 2026 WinMac contributors
 https://github.com/Dhwaj1108/WinMac-16GB (commit c5e5aa9)
-https://github.com/sahib453/WinMac (reverb code in smooth.patch, commit f3376aa)
+https://github.com/sahib453/WinMac (reverb code in Scripts/Patches/smooth.patch, commit f3376aa)
 https://github.com/sahib453/WinMac (the engine included in versions 1.1 to 2.3, commit
 54821e1 with pull requests 350, 375, 472, 508, 546, 584, 586, 590, 597, 598, 599,
 600, 606, 608 and 613, and changes by Silvex. From version 1.2 on, also pull
