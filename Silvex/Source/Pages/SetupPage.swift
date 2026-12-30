@@ -80,6 +80,9 @@ struct SetupPage: View {
             entry("Help","Ask questions in the Silvex group on Telegram.") {
                 Button { Links.open(Links.help) } label: { HStack(spacing:6) { TelegramMark(size:15); Text(tr:"Get Help") } }
             }
+            entry("Uninstall Silvex","Takes Silvex, its engine, shaders and settings off this Mac. Your game stays.") {
+                Button(tr("Uninstall…")) { store.uninstall() }
+            }.disabled(store.locked)
             Note(linked ? "The linked launcher keeps its original safeguards." :
                  "Only play games you own and trust. Wine can read the files on your Mac.")
         }

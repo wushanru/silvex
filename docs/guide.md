@@ -131,6 +131,7 @@ A new game compiles thousands of shaders on its first run, and new places can ad
 - **Shaders** shows how many are built, how many are left and about how long that takes.
 - **Wait for shaders** shows a small panel until the queue is empty. You can skip it, and compiling continues.
 - Finished shaders are kept in `~/Library/Application Support/Silvex/MetalCache`, so later starts are faster. **Back Up** copies them and checks the copy.
+- **Open in Finder** shows that folder. **Clean Up…** removes the shaders, and the next Play makes them all again from your game. That takes about as long as the first time.
 
 ## Saves and your files
 
@@ -151,6 +152,12 @@ A new game compiles thousands of shaders on its first run, and new places can ad
 - Saves are in `~/Library/Application Support/Silvex/Saves`. The first time you play after updating from 1.0, Silvex copies your saves there and leaves the originals in the old engine folder. Keep it until you have loaded a save.
 - The picture on the Play page is a frame from your last session. It stays on your Mac, and you can turn it off in **Graphics**.
 - Removing a game from Silvex leaves its files alone.
+
+## Uninstall
+
+**Setup → Uninstall Silvex** moves Silvex, its engine, shaders, mods and settings to the Trash. Your game is not touched. **Keep my saves and backups** is on, so a new installation finds them again. Empty the Trash to free the space.
+
+At the end, a page on [silvexlauncher.com](https://silvexlauncher.com/goodbye) opens and asks why you left. Answering is optional.
 
 ## Troubleshooting
 

@@ -15,6 +15,7 @@ import Foundation
         try installTests(base)
         try shareTests()
         try spaceTests(base)
+        try uninstallTests(base)
         try logTests(base)
         try progressTests(base)
         try performanceTests(base)
@@ -1167,6 +1168,43 @@ import Foundation
         _ = SpaceSaver.clear([found[1]],in:root)
         precondition(!there("Logs/one.txt") && there("Logs/keep.json") && safe.allSatisfy(there) && fm.fileExists(atPath:outside.appendingPathComponent("mine.txt").path))
         print("PASS · freeing space: only what is ticked, never saves, links or anything in use")
+    }
+    static func uninstallTests(_ base: URL) throws {
+        let fm = FileManager.default, home = base.resolvingSymlinksInPath().appendingPathComponent("Leaving"), id = "io.github.zidhuship.Silvex"
+        let support = home.appendingPathComponent("Library/Application Support/Silvex"), library = home.appendingPathComponent("Library"), app = home.appendingPathComponent("Applications/Silvex.app")
+        let trash = home.appendingPathComponent("Trash"), game = home.appendingPathComponent("Games/game.exe")
+        func put(_ url: URL) throws { try fm.createDirectory(at:url.deletingLastPathComponent(),withIntermediateDirectories:true); try Data([1]).write(to:url) }
+        func there(_ path: String) -> Bool { fm.fileExists(atPath:home.appendingPathComponent(path).path) }
+        func toTrash(_ url: URL) throws { try fm.createDirectory(at:trash,withIntermediateDirectories:true); try fm.moveItem(at:url,to:trash.appendingPathComponent(UUID().uuidString + " " + url.lastPathComponent)) }
+        func fill() throws {
+            for path in ["Saves/A/one","Save files/a.svx","Backups/b","Engines/x/y","MetalCache/z","Mods/On/m","Logs/l.txt","Library.json",".hidden"] { try put(support.appendingPathComponent(path)) }
+            try put(app.appendingPathComponent("Contents/MacOS/Silvex")); try put(library.appendingPathComponent("Caches/\(id)/c")); try put(library.appendingPathComponent("Caches/Another app/c"))
+        }
+        func items(_ keep: Bool) -> [URL] { Uninstall.items(app:app,support:support,library:library,id:id,keepSaves:keep) }
+        try fill(); try put(game)
+        // The link that setup makes goes. What it points to does not.
+        try fm.createDirectory(at:library.appendingPathComponent("Caches/silvex-wine-12"),withIntermediateDirectories:true)
+        try fm.createSymbolicLink(at:library.appendingPathComponent("Caches/silvex-wine-12/target"),withDestinationURL:game.deletingLastPathComponent())
+        precondition(items(true).last == app)
+        // Something that cannot go leaves the app there, and says what is left.
+        let stuck = Uninstall.run([support.appendingPathComponent("Logs"),app],trash:{ _ in throw Problem("No Trash") })
+        precondition(stuck.map(\.lastPathComponent) == ["Logs","Silvex.app"] && there("Applications/Silvex.app"))
+        precondition(Uninstall.run(items(true),trash:toTrash).isEmpty)
+        let stayed = try fm.contentsOfDirectory(atPath:support.path).sorted()
+        precondition(stayed == ["Backups","Save files","Saves"] && there("Library/Application Support/Silvex/Saves/A/one"))
+        precondition(!there("Applications/Silvex.app") && !there("Library/Caches/\(id)") && !there("Library/Caches/silvex-wine-12") && there("Library/Caches/Another app/c") && there("Games/game.exe"))
+        try fill()
+        precondition(Uninstall.run(items(false),trash:toTrash).isEmpty && !there("Library/Application Support/Silvex") && !there("Applications/Silvex.app") && there("Games/game.exe"))
+        precondition(items(false).isEmpty,"Nothing is left")
+        // Cleaning shaders takes the shaders and the marks, and nothing beside them.
+        let cache = home.appendingPathComponent("MetalCache"), one = "metal-cache-m4-v2-f1010-c0123456789abcdef-h1"
+        for path in ["\(one)/pipelines.metallib",".every-shader-1.3-33","mine/keep"] { try put(cache.appendingPathComponent(path)) }
+        try fm.createSymbolicLink(at:cache.appendingPathComponent("metal-cache-v1-f1010"),withDestinationURL:game.deletingLastPathComponent())
+        try ShaderCache.clear(cache)
+        let rest = try fm.contentsOfDirectory(atPath:cache.path).sorted()
+        precondition(rest == ["metal-cache-v1-f1010","mine"] && there("Games/game.exe"))
+        try ShaderCache.clear(home.appendingPathComponent("No such folder"))
+        print("PASS · uninstall: all of Silvex, only to the Trash, saves kept unless told otherwise, never the game")
     }
     static func logTests(_ root: URL) throws {
         let folder = root.appendingPathComponent("Logs")

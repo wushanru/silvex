@@ -72,6 +72,10 @@ struct ShaderDashboard: View {
                 Button(tr("Refresh")) { store.scanCache() }.glassButton().disabled(store.scanning || store.library.cacheRoot == nil)
                 Button(tr("Back Up…")) { store.backupShaders() }.glassButton().disabled(store.locked || (store.cache?.files ?? 0) == 0)
             }
+            Row(title:"Clean up shaders",detail:"The next Play makes them all again from your game") {
+                Button(tr("Open in Finder")) { store.showShaders() }.glassButton().disabled(store.library.cacheRoot == nil)
+                Button(tr("Clean Up…")) { store.cleanShaders() }.glassButton().disabled(store.locked || store.game?.linked == true || (store.cache?.files ?? 0) == 0)
+            }
             Note("Close the game before backing up. Keep shader files private.")
         }
     }

@@ -208,6 +208,8 @@ struct Library: Codable {
     var defaultGraphics: Graphics?
     var waitForShaders: Bool?
     var loadsEveryShader: Bool? // Before the game starts, once for each engine. On unless turned off.
+    /// After a clean-up: the next Play makes them all again, also when the line above is off.
+    var reloadShaders: Bool?
     var defaultAutomatic: Bool?
     var hidesScene: Bool?
     var format: Int?
@@ -331,7 +333,7 @@ struct Job {
         if library.hidesScene != true { env["SILVEX_PICTURE"] = Library.scene.path }
         env["SILVEX_LIVE"] = Library.live.path
         env["SVX_METAL_CACHE"] = library.cacheRoot?.path
-        if library.loadsEveryShader != false { env["SILVEX_PREPARE"] = "all" }
+        if library.loadsEveryShader != false || library.reloadShaders == true { env["SILVEX_PREPARE"] = "all" }
         return Job(script:script,arguments:[choice,game.path],environment:env)
     }
     func process() -> Process {

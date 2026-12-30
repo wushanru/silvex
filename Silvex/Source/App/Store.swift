@@ -874,6 +874,83 @@ enum Session {
             }
         }
     }
+    func showShaders() {
+        guard let root = library.cacheRoot else { return }
+        NSWorkspace.shared.open(FileManager.default.fileExists(atPath:root.path) ? root : Library.directory)
+    }
+    func cleanShaders() {
+        // A linked game's shaders belong to its own launcher.
+        guard !locked, !isPreview, game?.linked != true, let root = library.cacheRoot, let cache, cache.files > 0,
+              confirm("Clean up shaders?","\(cache.files.formatted()) shaders (\(cache.size)) are removed. " + (modernEngine
+                ? "The next Play makes them all again before the game starts. That takes about 20 minutes and 4 GB."
+                : "The game makes them again as you play, so it stutters at first."),button:"Clean Up"), !locked else { return }
+        busy = "Cleaning up shaders…"
+        DispatchQueue.global(qos:.userInitiated).async {
+            // Held, so that another copy of Silvex cannot start a game meanwhile.
+            let result = Result { let lease = try PlayLease(); try withExtendedLifetime(lease) { try ShaderCache.clear(root) } }
+            DispatchQueue.main.async {
+                self.busy = ""
+                switch result {
+                case .success: self.library.reloadShaders = true; self.status = "Shaders cleaned up"
+                case .failure(let error): self.problem = error.localizedDescription
+                }
+                self.scanCache()
+            }
+        }
+    }
+
+    // MARK: Uninstall
+
+    func uninstall() {
+        guard !locked, !isPreview else { return }
+        let alert = NSAlert()
+        alert.messageText = tr("Uninstall Silvex from this Mac?")
+        alert.informativeText = tr("Silvex, its engine, shaders, mods and settings go to the Trash. Your game is not touched.\n\nThen a thank-you page opens in your browser.")
+        alert.showsSuppressionButton = true
+        alert.suppressionButton?.title = tr("Keep my saves and backups")
+        alert.suppressionButton?.state = .on
+        alert.addButton(withTitle:tr("Uninstall")).hasDestructiveAction = true
+        alert.addButton(withTitle:tr("Cancel")).keyEquivalent = "\u{1b}"
+        guard alert.runModal() == .alertFirstButtonReturn, !locked else { return }
+        let keep = alert.suppressionButton?.state == .on, support = Library.directory
+        guard !library.games.contains(where:{ $0.path.hasPrefix(support.path + "/") }) else {
+            problem = "Your game is inside Silvex's own folder. Move it out first, so that it does not go to the Trash."
+            return
+        }
+        // An older engine keeps the saves inside itself.
+        let inside = keep && !modernEngine && hasSaves ? saveFolder : nil
+        let app = Bundle.main.bundleURL, id = Bundle.main.bundleIdentifier ?? "io.github.zidhuship.Silvex"
+        busy = "Uninstalling…"
+        DispatchQueue.global(qos:.userInitiated).async {
+            let result = Result { () throws -> [URL] in
+                let lease = try PlayLease()
+                let parents = Running.parents()
+                let helpers = Running.idle(under:support,in:parents)
+                guard helpers.count == Running.strays(under:support,in:parents).count else { throw Problem("The game is still closing. Wait a minute, then try again.") }
+                for pid in helpers { kill(pid,SIGTERM) }
+                if let inside {
+                    let backups = support.appendingPathComponent("Backups",isDirectory:true)
+                    try FileManager.default.createDirectory(at:backups,withIntermediateDirectories:true)
+                    _ = try SaveCopy.backup(from:inside,into:backups)
+                }
+                let library = FileManager.default.urls(for:.libraryDirectory,in:.userDomainMask)[0]
+                // From here on nothing may write the settings again.
+                DispatchQueue.main.sync { self.persistent = false }
+                return withExtendedLifetime(lease) { Uninstall.run(Uninstall.items(app:app,support:support,library:library,id:id,keepSaves:keep)) }
+            }
+            DispatchQueue.main.async {
+                self.busy = ""
+                switch result {
+                case .success(let left) where left.isEmpty:
+                    UserDefaults.standard.removePersistentDomain(forName:id)
+                    Links.open(Links.goodbye)
+                    NSApp.terminate(nil)
+                case .success(let left): self.problem = "Could not move these to the Trash: \(left.map(\.lastPathComponent).joined(separator:", ")). Move them there in Finder."
+                case .failure(let error): self.problem = error.localizedDescription
+                }
+            }
+        }
+    }
     /// A game that starts shows its log, from wherever it was started. The log stays when the game ends, to be copied.
     func followLog() { searching = false; page = .play; logOpen = true }
     func beginTracking() {
@@ -910,6 +987,7 @@ enum Session {
         if step.done {
             guard loading != nil else { return }
             loading = nil
+            if library.reloadShaders != nil { library.reloadShaders = nil }
             // The game itself starts now.
             launchStart = Date()
             launchSeconds = 0

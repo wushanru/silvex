@@ -121,6 +121,8 @@ extension Store {
                 .init(title:"Keyboard layout",place:"Controls",symbol:"keyboard.fill",words:"azerty qwertz qwerty colemak custom keys wasd zqsd remap change",enabled:free && modernEngine) { self.show(.controls) },
                 .init(title:"Language",place:"Setup",symbol:"globe",words:"english translate") { self.show(.setup) },
                 .init(title:"Run Setup Again",place:"Setup",symbol:"list.bullet.clipboard.fill",words:"guide first welcome",enabled:free) { self.openGuide() },
+                .init(title:"Clean up shaders",place:"Shaders",symbol:"sparkles",words:"cache delete clear reset rebuild",enabled:free && game?.linked != true && (cache?.files ?? 0) > 0) { self.show(.shaders); self.cleanShaders() },
+                .init(title:"Uninstall Silvex",place:"Setup",symbol:"trash.fill",words:"delete remove app",enabled:free) { self.show(.setup); self.uninstall() },
                 .init(title:"Get Help",place:"Help",symbol:"paperplane.fill",words:"telegram support problem crash") { Links.open(Links.help) }]
         return all
     }

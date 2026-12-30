@@ -176,6 +176,22 @@ enum ShaderCache {
         return CacheSummary(files:list.count,bytes:list.reduce(0) { $0 + $1.size })
     }
 
+    /// Removes the shaders and the marks that say they were all made. Anything else in the folder stays.
+    static func clear(_ source: URL) throws {
+        let root = source.standardizedFileURL
+        guard root.path != "/", root.path == root.resolvingSymlinksInPath().path else {
+            throw Problem("The shader folder must be a local directory without links.")
+        }
+        guard fm.fileExists(atPath:root.path) else { return }
+        let all = try fm.contentsOfDirectory(at:root,includingPropertiesForKeys:[.isDirectoryKey,.isSymbolicLinkKey])
+        // The marks go first: a clean-up that is interrupted still ends in a full set.
+        for file in all where file.lastPathComponent.hasPrefix(".every-shader-") { try fm.removeItem(at:file) }
+        for folder in all where isFolder(folder.lastPathComponent) {
+            let info = try folder.resourceValues(forKeys:[.isDirectoryKey,.isSymbolicLinkKey])
+            if info.isDirectory == true, info.isSymbolicLink == false { try fm.removeItem(at:folder) }
+        }
+    }
+
     static func backup(_ root: URL, into parent: URL) throws -> URL {
         let target = parent.resolvingSymlinksInPath().standardizedFileURL
         let src = root.standardizedFileURL

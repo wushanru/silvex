@@ -9001,3 +9001,213 @@ Aucune
 なし
 없음
 Ninguna
+
+Uninstall Silvex
+卸载 Silvex
+Удалить Silvex
+إزالة Silvex
+Désinstaller Silvex
+Silvex अनइंस्टॉल करें
+Silvex をアンインストール
+Silvex 제거
+Desinstalar Silvex
+
+Takes Silvex, its engine, shaders and settings off this Mac. Your game stays.
+从这台 Mac 移除 Silvex 及其引擎、着色器和设置。你的游戏会保留。
+Убирает с этого Mac Silvex, его движок, шейдеры и настройки. Ваша игра останется.
+يزيل Silvex ومحرّكه ومظلّلاته وإعداداته من هذا الـ Mac. تبقى لعبتك.
+Retire de ce Mac Silvex, son moteur, ses shaders et ses réglages. Votre jeu reste.
+इस Mac से Silvex, उसका इंजन, शेडर और सेटिंग्स हटाता है। आपका गेम बना रहता है।
+この Mac から Silvex、エンジン、シェーダー、設定を取り除きます。ゲームは残ります。
+이 Mac에서 Silvex와 엔진, 셰이더, 설정을 제거합니다. 게임은 그대로 남습니다.
+Quita de este Mac Silvex, su motor, sus shaders y sus ajustes. Tu juego se queda.
+
+Uninstall…
+卸载…
+Удалить…
+إزالة…
+Désinstaller…
+अनइंस्टॉल करें…
+アンインストール…
+제거…
+Desinstalar…
+
+Uninstall
+卸载
+Удалить
+إزالة
+Désinstaller
+अनइंस्टॉल करें
+アンインストール
+제거
+Desinstalar
+
+Uninstall Silvex from this Mac?
+要从这台 Mac 卸载 Silvex 吗？
+Удалить Silvex с этого Mac?
+هل تريد إزالة Silvex من هذا الـ Mac؟
+Désinstaller Silvex de ce Mac ?
+इस Mac से Silvex अनइंस्टॉल करें?
+この Mac から Silvex をアンインストールしますか？
+이 Mac에서 Silvex를 제거할까요?
+¿Desinstalar Silvex de este Mac?
+
+Silvex, its engine, shaders, mods and settings go to the Trash. Your game is not touched.\n\nThen a thank-you page opens in your browser.
+Silvex 及其引擎、着色器、模组和设置会移到废纸篓。你的游戏不会被改动。\n\n然后浏览器会打开一个感谢页面。
+Silvex, его движок, шейдеры, моды и настройки отправятся в Корзину. Ваша игра не будет затронута.\n\nЗатем в браузере откроется страница с благодарностью.
+ينتقل Silvex ومحرّكه ومظلّلاته وتعديلاته وإعداداته إلى سلة المهملات. لن تُمسّ لعبتك.\n\nثم تُفتح صفحة شكر في متصفحك.
+Silvex, son moteur, ses shaders, ses mods et ses réglages vont dans la corbeille. Votre jeu n’est pas touché.\n\nUne page de remerciement s’ouvre ensuite dans votre navigateur.
+Silvex, उसका इंजन, शेडर, मॉड और सेटिंग्स ट्रैश में जाते हैं। आपके गेम को छुआ नहीं जाता।\n\nफिर आपके ब्राउज़र में एक धन्यवाद पेज खुलता है।
+Silvex、エンジン、シェーダー、MOD、設定がゴミ箱に移ります。ゲームには触れません。\n\nその後、ブラウザでお礼のページが開きます。
+Silvex와 엔진, 셰이더, 모드, 설정이 휴지통으로 이동합니다. 게임은 건드리지 않습니다.\n\n그런 다음 브라우저에서 감사 페이지가 열립니다.
+Silvex, su motor, sus shaders, sus mods y sus ajustes van a la Papelera. Tu juego no se toca.\n\nDespués se abre una página de agradecimiento en tu navegador.
+
+Keep my saves and backups
+保留我的存档和备份
+Оставить мои сохранения и резервные копии
+احتفظ بملفات الحفظ والنسخ الاحتياطية
+Garder mes sauvegardes et leurs copies
+मेरे सेव और बैकअप रखें
+セーブとバックアップを残す
+내 저장 파일과 백업 유지
+Conservar mis partidas y copias
+
+Uninstalling…
+正在卸载…
+Удаление…
+جارٍ الإزالة…
+Désinstallation…
+अनइंस्टॉल हो रहा है…
+アンインストール中…
+제거 중…
+Desinstalando…
+
+The game is still closing. Wait a minute, then try again.
+游戏仍在关闭。请等一分钟再试。
+Игра ещё закрывается. Подождите минуту и попробуйте снова.
+ما زالت اللعبة تُغلق. انتظر دقيقة ثم حاول مجددًا.
+Le jeu est encore en train de se fermer. Attendez une minute, puis réessayez.
+गेम अभी बंद हो रहा है। एक मिनट रुकें, फिर दोबारा कोशिश करें।
+ゲームがまだ終了処理中です。1 分待ってからもう一度お試しください。
+게임이 아직 종료되는 중입니다. 1분 기다린 후 다시 시도하세요.
+El juego aún se está cerrando. Espera un minuto e inténtalo de nuevo.
+
+Your game is inside Silvex's own folder. Move it out first, so that it does not go to the Trash.
+你的游戏在 Silvex 自己的文件夹里。请先把它移出来，以免进入废纸篓。
+Ваша игра лежит в папке самого Silvex. Сначала переместите её, чтобы она не попала в Корзину.
+لعبتك داخل مجلد Silvex نفسه. انقلها أولًا كي لا تذهب إلى سلة المهملات.
+Votre jeu est dans le dossier de Silvex. Sortez-le d’abord, pour qu’il n’aille pas dans la corbeille.
+आपका गेम Silvex के अपने फ़ोल्डर में है। पहले उसे बाहर ले जाएँ, ताकि वह ट्रैश में न जाए।
+ゲームが Silvex 自身のフォルダにあります。ゴミ箱に入らないよう、先に外へ移してください。
+게임이 Silvex 자체 폴더 안에 있습니다. 휴지통으로 가지 않도록 먼저 밖으로 옮기세요.
+Tu juego está dentro de la carpeta de Silvex. Sácalo primero para que no vaya a la Papelera.
+
+Could not move these to the Trash: {1}. Move them there in Finder.
+无法移到废纸篓：{1}。请在访达中手动移动。
+Не удалось переместить в Корзину: {1}. Сделайте это в Finder.
+تعذّر نقل هذه إلى سلة المهملات: {1}. انقلها من Finder.
+Impossible de placer ceci dans la corbeille : {1}. Faites-le dans le Finder.
+इन्हें ट्रैश में नहीं ले जाया जा सका: {1}। Finder में इन्हें वहाँ ले जाएँ।
+ゴミ箱に移せませんでした: {1}。Finder で移してください。
+휴지통으로 옮기지 못했습니다: {1}. Finder에서 직접 옮기세요.
+No se pudo mover a la Papelera: {1}. Muévelo desde el Finder.
+
+Clean up shaders
+清理着色器
+Очистить шейдеры
+تنظيف المظلّلات
+Nettoyer les shaders
+शेडर साफ़ करें
+シェーダーを整理
+셰이더 정리
+Limpiar los shaders
+
+The next Play makes them all again from your game
+下次开始游戏时会从你的游戏重新生成全部着色器
+При следующем запуске они все будут созданы заново из вашей игры
+عند اللعب التالي تُنشأ كلها من جديد من لعبتك
+La prochaine partie les refait tous à partir de votre jeu
+अगली बार खेलने पर ये सभी आपके गेम से फिर बनते हैं
+次のプレイで、ゲームからすべて作り直します
+다음 플레이 때 게임에서 모두 다시 만듭니다
+La próxima partida los crea todos de nuevo a partir de tu juego
+
+Open in Finder
+在访达中打开
+Открыть в Finder
+فتح في Finder
+Ouvrir dans le Finder
+Finder में खोलें
+Finder で開く
+Finder에서 열기
+Abrir en el Finder
+
+Clean Up…
+清理…
+Очистить…
+تنظيف…
+Nettoyer…
+साफ़ करें…
+整理…
+정리…
+Limpiar…
+
+Clean Up
+清理
+Очистить
+تنظيف
+Nettoyer
+साफ़ करें
+整理する
+정리
+Limpiar
+
+Clean up shaders?
+要清理着色器吗？
+Очистить шейдеры?
+هل تريد تنظيف المظلّلات؟
+Nettoyer les shaders ?
+शेडर साफ़ करें?
+シェーダーを整理しますか？
+셰이더를 정리할까요?
+¿Limpiar los shaders?
+
+{1} shaders ({2}) are removed. The next Play makes them all again before the game starts. That takes about 20 minutes and 4 GB.
+将移除 {1} 个着色器（{2}）。下次开始游戏时，会在游戏启动前重新生成全部着色器，大约需要 20 分钟和 4 GB。
+Будет удалено шейдеров: {1} ({2}). При следующем запуске они все будут созданы заново до начала игры. Это займёт около 20 минут и 4 ГБ.
+تُزال {1} من المظلّلات ({2}). عند اللعب التالي تُنشأ كلها من جديد قبل بدء اللعبة. يستغرق ذلك نحو 20 دقيقة و 4 GB.
+{1} shaders ({2}) sont retirés. La prochaine partie les refait tous avant le début du jeu. Il faut environ 20 minutes et 4 GB.
+{1} शेडर ({2}) हटाए जाते हैं। अगली बार खेलने पर गेम शुरू होने से पहले ये सभी फिर बनते हैं। इसमें लगभग 20 मिनट और 4 GB लगते हैं।
+{1} 個のシェーダー（{2}）を削除します。次のプレイで、ゲームの開始前にすべて作り直します。約 20 分と 4 GB が必要です。
+셰이더 {1}개({2})를 제거합니다. 다음 플레이 때 게임이 시작되기 전에 모두 다시 만듭니다. 약 20분과 4 GB가 필요합니다.
+Se quitan {1} shaders ({2}). La próxima partida los crea todos de nuevo antes de que empiece el juego. Tarda unos 20 minutos y ocupa 4 GB.
+
+{1} shaders ({2}) are removed. The game makes them again as you play, so it stutters at first.
+将移除 {1} 个着色器（{2}）。游戏会在你玩的过程中重新生成，因此一开始会卡顿。
+Будет удалено шейдеров: {1} ({2}). Игра создаст их заново по ходу, поэтому сначала возможны рывки.
+تُزال {1} من المظلّلات ({2}). تُنشئها اللعبة من جديد أثناء اللعب، لذا تتقطّع في البداية.
+{1} shaders ({2}) sont retirés. Le jeu les refait pendant que vous jouez, avec des saccades au début.
+{1} शेडर ({2}) हटाए जाते हैं। गेम खेलते समय इन्हें फिर बनाता है, इसलिए शुरू में अटकता है।
+{1} 個のシェーダー（{2}）を削除します。プレイ中に作り直すため、最初はカクつきます。
+셰이더 {1}개({2})를 제거합니다. 플레이하는 동안 다시 만들기 때문에 처음에는 끊깁니다.
+Se quitan {1} shaders ({2}). El juego los crea de nuevo mientras juegas, así que al principio va a tirones.
+
+Cleaning up shaders…
+正在清理着色器…
+Очистка шейдеров…
+جارٍ تنظيف المظلّلات…
+Nettoyage des shaders…
+शेडर साफ़ हो रहे हैं…
+シェーダーを整理中…
+셰이더 정리 중…
+Limpiando los shaders…
+
+Shaders cleaned up
+着色器已清理
+Шейдеры очищены
+تم تنظيف المظلّلات
+Shaders nettoyés
+शेडर साफ़ हो गए
+シェーダーを整理しました
+셰이더를 정리했습니다
+Shaders limpiados
