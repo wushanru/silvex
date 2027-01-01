@@ -19,16 +19,6 @@
 
 <p align="center"><img src="docs/play-page.png" width="800" alt="The Play page of Silvex 3.5.0 on a Mac"></p>
 
-<p align="center">
-<img src="docs/add-game.png" width="390" alt="Choose Console Game or Windows Game during Setup">
-<img src="docs/bottles-page.png" width="390" alt="Silvex Bottles page for 32-bit and 64-bit Windows games and apps">
-</p>
-
-<p align="center">
-<img src="docs/graphics-page.png" width="390" alt="Silvex Graphics page">
-<img src="docs/setup-page.png" width="390" alt="Silvex Setup page with Console Game, Windows Game, and About">
-</p>
-
 ## What it does
 
 Now supports **both Console Games and Windows games & apps (`.exe`, 32-bit and 64-bit)** on Apple Silicon Macs:
