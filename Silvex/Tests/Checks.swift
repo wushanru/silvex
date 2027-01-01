@@ -1053,7 +1053,7 @@ import Foundation
         precondition(Set(store.findable.map(\.id)).count == store.findable.count,"No entry twice")
         precondition(store.find("fps").count > 1 && store.find("full").first?.title == "Full screen" && store.find("qqqq").isEmpty)
         store.busy = "Playing"
-        precondition(store.find("play").first?.enabled == false && store.find("fade").first?.enabled == true)
+        precondition(store.find("play").first?.enabled == false && store.find("hide").first?.enabled == true)
         let phrases = Phrases(try String(contentsOf:URL(fileURLWithPath:"Assets/Languages.txt"),encoding:.utf8))
         for item in store.findable where !Preset.all.contains(where:{ $0.name == item.title }) {
             precondition(phrases.translate(item.title,to:.chinese) != nil && phrases.translate(item.place,to:.chinese) != nil,item.title)
@@ -1405,20 +1405,22 @@ import Foundation
     static func counterTests() throws {
         // One of the two counters at a time, and what earlier versions saved still says the same.
         var o = try JSONDecoder().decode(Options.self,from:Data(#"{"sensitivity":1,"mouse":true,"smoothing":true,"hud":false}"#.utf8))
-        holds(o.counter == .off && o.environment["SILVEX_HUD_LABEL"] == "1" && o.environment["SVX_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == nil)
+        holds(o.counter == .off && o.environment["SILVEX_HUD_LABEL"] == "0" && o.environment["SVX_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == nil && o.live == "hud=0\n")
         o.counter = .metal
-        holds(o.counter == .metal && o.environment["SVX_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == "1" && o.environment["SILVEX_HUD_LABEL"] == "1")
+        holds(o.counter == .metal && o.environment["SVX_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == "1" && o.environment["SILVEX_HUD_LABEL"] == "0" && o.live == "hud=0\n")
         let back = try JSONDecoder().decode(Options.self,from:JSONEncoder().encode(o)); holds(back.counter == .metal)
         o.counter = .silvex
-        holds(o.counter == .silvex && o.environment["SVX_METAL_FPS_OVERLAY"] == "1" && o.environment["SILVEX_METAL_HUD"] == nil && o.environment["SILVEX_HUD_LABEL"] == "1")
-        holds(Options().counter == .silvex)
-        // Faded: fainter, never gone, from the start and live, and kept in the library. Older libraries are not faded.
+        holds(o.counter == .silvex && o.environment["SVX_METAL_FPS_OVERLAY"] == "1" && o.environment["SILVEX_METAL_HUD"] == nil && o.environment["SILVEX_HUD_LABEL"] == "0")
+        holds(Options().counter == .silvex && Options().hidden == nil)
+        // Hidden: turned off completely (no label, no draw), from the start and live. Older libraries default to shown.
         holds(o.live == "hud=100\n" && o.environment["SILVEX_HUD_OPACITY"] == "100")
-        o.faded = true
-        holds(o.live == "hud=15\n" && o.environment["SILVEX_HUD_OPACITY"] == "15" && o.environment["SILVEX_HUD_LABEL"] == "1")
-        let faded = try JSONDecoder().decode(Options.self,from:JSONEncoder().encode(o)); holds(faded.faded == true)
-        holds(try JSONDecoder().decode(Options.self,from:Data(#"{"sensitivity":1,"mouse":true,"smoothing":true,"hud":true}"#.utf8)).faded == nil)
-        print("PASS · Silvex's counter, Apple's Metal HUD or none")
+        o.hidden = true
+        holds(o.live == "hud=0\n" && o.environment["SVX_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_HUD_OPACITY"] == "0" && o.environment["SILVEX_HUD_LABEL"] == "0")
+        let saved = try JSONDecoder().decode(Options.self,from:JSONEncoder().encode(o)); holds(saved.hidden == true)
+        o.counter = .metal
+        holds(o.environment["SILVEX_METAL_HUD"] == nil && o.environment["SVX_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_HUD_LABEL"] == "0" && o.live == "hud=0\n")
+        holds(try JSONDecoder().decode(Options.self,from:Data(#"{"sensitivity":1,"mouse":true,"smoothing":true,"hud":true,"faded":true}"#.utf8)).hidden == nil)
+        print("PASS · Silvex's counter, Apple's Metal HUD or completely hidden")
     }
     static func newsTests(_ base: URL) throws {
         // A memory line of the engine once stood there as the reason a game had stopped.

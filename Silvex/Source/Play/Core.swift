@@ -66,8 +66,8 @@ enum Counter: String, CaseIterable, Hashable {
     var name: String { switch self { case .off: "Off"; case .silvex: "Silvex"; case .metal: "Metal HUD" } }
     var detail: String {
         switch self {
-        case .off: "No figures. Only the Silvex name, in the left corner"
-        case .silvex: "Frames on screen, CPU and GPU, in the left corner of the game"
+        case .off: "No overlay in the game"
+        case .silvex: "Silvex FPS (or FG), CPU and GPU, in the left corner of the game"
         case .metal: "Apple's own figures: every frame shown, made ones too, graphics time, memory and a chart"
         }
     }
@@ -86,23 +86,23 @@ struct Options: Codable {
     }
     var fullscreen: Bool?
     var input: InputSettings?
-    // The name and the figures over the game, drawn much fainter. Can be changed while the game runs.
-    var faded: Bool?
-    static let faint = 15 // percent
-    var live: String { "hud=\(faded == true ? Self.faint : 100)\n" }
+    // Hides the overlay completely (no opacity fade, no drawing). Can be changed while the game runs for Silvex's counter.
+    var hidden: Bool?
+    var live: String { "hud=\(hidden == true || counter != .silvex ? 0 : 100)\n" }
     // The question about other open apps before a game starts. Asked unless turned off.
     var appWarning: Bool?
     // What Silvex may change while the game runs. Not chosen: balanced on a Mac without a fan, else off.
     var steadiness: Steadiness?
     var steady: Steadiness { steadiness ?? (Hardware.fanless ? .balanced : .off) }
     var environment: [String: String] {
+        let shown = hidden != true
         var env = ["SVX_MOUSE_SENS":String(min(3.0, max(0.25, sensitivity))),
          "SVX_MOUSE_PAD":mouse ? "1":"0", "SVX_STEER_RAMP":smoothing ? "1":"0",
-         "SVX_METAL_FPS_OVERLAY":counter == .silvex ? "1":"0"]
-        // The name stays in the left corner with every choice, and Silvex's figures are under it. Apple's are on the right.
-        env["SILVEX_HUD_LABEL"] = "1"
-        env["SILVEX_HUD_OPACITY"] = String(faded == true ? Self.faint : 100)
-        if counter == .metal { env["SILVEX_METAL_HUD"] = "1" }
+         "SVX_METAL_FPS_OVERLAY":(shown && counter == .silvex) ? "1":"0"]
+        // No Silvex label when hidden, Off, or using Apple's Metal HUD.
+        env["SILVEX_HUD_LABEL"] = "0"
+        env["SILVEX_HUD_OPACITY"] = shown ? "100" : "0"
+        if shown && counter == .metal { env["SILVEX_METAL_HUD"] = "1" }
         return env
     }
 }

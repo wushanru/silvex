@@ -91,9 +91,9 @@ Pair a DualSense, DualShock or other controller in macOS, or use the keyboard an
 
 **Controls → Keyboard layout** keeps the keys in the same place on an AZERTY, QWERTZ or Colemak keyboard: W A S D is Z Q S D on AZERTY. **Automatic** follows your Mac. **Custom**, or **Change Keys…**, lets you set your own key for every action: click the action, then press the key. It is the same list as the game's own key settings, so a change in either place shows in both. Choosing a ready-made layout puts your own keys aside, and **Custom** brings them back.
 
-**Graphics → Show frame rate** starts with Silvex's own counter, in the left corner under the name. **Metal HUD** shows Apple's figures on the right instead: every frame shown, graphics time, memory and a chart. **Off** shows no figures. The name **Silvex Launcher** stays in the left corner with all three.
+**Graphics → Show frame rate** starts with Silvex's own counter on by default in the left corner: **Silvex FPS** (or **Silvex FG** with frame generation) above CPU and GPU use. **Metal HUD** shows Apple's figures on the right instead: every frame shown, graphics time, memory and a chart. **Off** hides the overlay completely.
 
-**Graphics → Fade the overlay** makes the name and the figures very faint. You can switch it while you play. With **Metal HUD**, Apple's figures follow at the next start.
+**Graphics → Hide the overlay** hides the overlay completely (no label, no drawing, and no extra CPU or GPU polling). For Silvex's counter it works while you play. With **Metal HUD**, it applies at the next start.
 
 **Full screen** uses macOS's own, and the game runs as an app of its own, called Silvex Launcher. macOS decides whether to turn on Game Mode for it. That part has not been confirmed yet.
 

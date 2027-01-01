@@ -99,7 +99,7 @@ extension Store {
         all.append(.init(title:"Play",place:"Game",symbol:"play.fill",words:"start launch run",keys:"⌘↩",enabled:free) { self.launch() })
         all.append(.init(title:"Add a Game…",place:"Game",symbol:"plus",words:"new library import exe folder",keys:"⌘N",enabled:free) { self.add() })
         all.append(.init(title:"Full screen",place:"Game",symbol:"arrow.up.left.and.arrow.down.right",words:"window size",enabled:free && canTune,on:flag(\.fullscreen)))
-        all.append(.init(title:"Fade the overlay",place:"Game",symbol:"circle.lefthalf.filled",words:"watermark hide name counter opacity hud",enabled:game?.linked != true,on:flag(\.faded)))
+        all.append(.init(title:"Hide the overlay",place:"Game",symbol:"eye.slash",words:"watermark hide name counter fps overlay hud",enabled:game?.linked != true && library.options.counter != .off && !(locked && library.options.counter == .metal),on:flag(\.hidden)))
         all.append(.init(title:"Ask about open apps",place:"Game",symbol:"macwindow.on.rectangle",words:"memory ram quit browser",enabled:free,on:flag(\.appWarning,usual:true)))
         for (i,item) in Page.allCases.enumerated() where item != .play { all.append(.init(title:item.rawValue,place:"Page",symbol:item.icon,words:"open go",keys:"⌘\(i+1)") { self.show(item) }) }
         if game?.supportsTuning != false {

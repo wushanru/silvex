@@ -224,10 +224,10 @@ struct GraphicsPanel: View {
     }
     @ViewBuilder private var window:some View {
         Heading("While you play","macwindow")
-        // Not locked: it works in a game that is running.
-        Row(title:"Fade the overlay",detail:"The Silvex name and frame rate stay, but very faint. Works while you play") {
-            Toggle(tr("Fade the overlay"),isOn:Binding(get:{store.library.options.faded == true},set:{store.library.options.faded = $0 ? true : nil})).toggleStyle(.switch)
-        }.disabled(store.game?.linked == true)
+        // Not locked for Silvex's counter: it hides and shows while a game runs.
+        Row(title:"Hide the overlay",detail:store.library.options.counter == .metal ? "Hides the overlay. Applies the next time you play with Metal HUD" : "Hides the overlay completely. Works while you play") {
+            Toggle(tr("Hide the overlay"),isOn:Binding(get:{store.library.options.hidden == true},set:{store.library.options.hidden = $0 ? true : nil})).toggleStyle(.switch)
+        }.disabled(store.game?.linked == true || store.library.options.counter == .off || (store.locked && store.library.options.counter == .metal))
         Group {
             if store.game?.supportsTuning != false {
                 Row(title:"Full screen") { Toggle(tr("Full screen"),isOn:Binding(get:{store.library.options.fullscreen == true},set:{store.library.options.fullscreen=$0})).toggleStyle(.switch) }

@@ -1522,35 +1522,45 @@ Afficher la fréquence d’images
 프레임 속도 표시
 Mostrar los FPS
 
-Frames on screen, CPU and GPU, in the left corner of the game
-在游戏左上角显示屏幕帧数、CPU 和 GPU
-Кадры на экране, CPU и GPU в левом углу игры
-الإطارات على الشاشة وCPU وGPU في الزاوية اليسرى من اللعبة
-Images à l’écran, CPU et GPU, dans le coin gauche du jeu
-गेम के बाएँ कोने में स्क्रीन के फ़्रेम, CPU और GPU
-画面の FPS、CPU、GPU をゲームの左隅に表示
-화면 프레임, CPU, GPU를 게임 왼쪽 구석에 표시
-Fotogramas en pantalla, CPU y GPU, en la esquina izquierda del juego
+Silvex FPS (or FG), CPU and GPU, in the left corner of the game
+在游戏左上角显示 Silvex FPS（或 FG）、CPU 和 GPU
+Silvex FPS (или FG), CPU и GPU в левом углу игры
+Silvex FPS (أو FG) وCPU وGPU في الزاوية اليسرى من اللعبة
+Silvex FPS (ou FG), CPU et GPU, dans le coin gauche du jeu
+गेम के बाएँ कोने में Silvex FPS (या FG), CPU और GPU
+ゲームの左隅に Silvex FPS（または FG）、CPU、GPU を表示
+게임 왼쪽 구석에 Silvex FPS(또는 FG), CPU, GPU 표시
+Silvex FPS (o FG), CPU y GPU, en la esquina izquierda del juego
 
-Fade the overlay
-淡化叠加信息
-Приглушить надписи
-تخفيت المعلومات المعروضة
-Estomper l’affichage
-ओवरले को धुँधला करें
-オーバーレイを薄くする
-오버레이 흐리게
-Atenuar la superposición
+Hide the overlay
+隐藏叠加信息
+Скрыть оверлей
+إخفاء المعلومات المعروضة
+Masquer l’affichage
+ओवरले छिपाएँ
+オーバーレイを隠す
+오버레이 숨기기
+Ocultar la superposición
 
-The Silvex name and frame rate stay, but very faint. Works while you play
-Silvex 名称和帧率仍会显示，但非常淡。游戏中也可切换
-Имя Silvex и частота кадров остаются, но очень бледные. Работает во время игры
-يبقى اسم Silvex ومعدل الإطارات لكن بشكل خافت جدًا. يعمل أثناء اللعب
-Le nom Silvex et la fréquence d’images restent, mais très pâles. Fonctionne pendant le jeu
-Silvex का नाम और फ़्रेम रेट रहते हैं, पर बहुत हल्के। खेलते समय भी काम करता है
-Silvex の名前とフレームレートは残りますが、とても薄くなります。プレイ中も切り替えられます
-Silvex 이름과 프레임 속도는 남지만 아주 흐려집니다. 플레이 중에도 바꿀 수 있습니다
-El nombre Silvex y los FPS siguen ahí, pero muy tenues. Funciona mientras juegas
+Hides the overlay completely. Works while you play
+完全隐藏叠加信息。游戏中也可切换
+Полностью скрывает оверлей. Работает во время игры
+يخفي المعلومات المعروضة بالكامل. يعمل أثناء اللعب
+Masque entièrement l’affichage. Fonctionne pendant le jeu
+ओवरले को पूरी तरह छिपाता है। खेलते समय भी काम करता है
+オーバーレイを完全に隠します。プレイ中も切り替えられます
+오버레이를 완전히 숨깁니다. 플레이 중에도 바꿀 수 있습니다
+Oculta la superposición por completo. Funciona mientras juegas
+
+Hides the overlay. Applies the next time you play with Metal HUD
+隐藏叠加信息。使用 Metal HUD 时将在下次启动时生效
+Скрывает оверлей. Применяется при следующем запуске с Metal HUD
+يخفي المعلومات المعروضة. يُطبَّق في المرة القادمة مع Metal HUD
+Masque l’affichage. S’applique au prochain lancement avec Metal HUD
+ओवरले छिपाता है। Metal HUD के साथ अगली बार खेलने पर लागू होगा
+オーバーレイを隠します。Metal HUD では次回起動時から適用されます
+오버레이를 숨깁니다. Metal HUD에서는 다음 실행부터 적용됩니다
+Oculta la superposición. Se aplica la próxima vez que juegues con Metal HUD
 
 Ask about open apps
 询问已打开的应用
@@ -7342,15 +7352,15 @@ Metal HUD
 Metal HUD
 Metal HUD
 
-No figures. Only the Silvex name, in the left corner
-不显示数据，仅在左上角显示 Silvex 名称
-Без показателей. Только имя Silvex в левом углу
-بلا أرقام. اسم Silvex فقط في الزاوية اليسرى
-Aucun chiffre. Seulement le nom Silvex, dans le coin gauche
-कोई आँकड़े नहीं। केवल बाएँ कोने में Silvex का नाम
-数値なし。左隅に Silvex の名前だけを表示
-수치 없음. 왼쪽 구석에 Silvex 이름만 표시
-Sin cifras. Solo el nombre Silvex, en la esquina izquierda
+No overlay in the game
+游戏中不显示叠加信息
+Без оверлея в игре
+بلا معلومات معروضة في اللعبة
+Aucun affichage dans le jeu
+गेम में कोई ओवरले नहीं
+ゲーム内にオーバーレイを表示しない
+게임에 오버레이 없음
+Sin superposición en el juego
 
 Apple's own figures: every frame shown, made ones too, graphics time, memory and a chart
 Apple 自带的数据：每个显示的帧（含生成帧）、图形时间、内存和图表
