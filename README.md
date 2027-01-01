@@ -17,9 +17,21 @@
 
 <p align="center">Free and open source. Apple Silicon, 16 GB, macOS 26.4 or newer.</p>
 
-<p align="center"><img src="docs/play-page.png" width="800" alt="The Play page of Silvex on a Mac"></p>
+<p align="center"><img src="docs/play-page.png" width="800" alt="The Play page of Silvex 3.5.0 on a Mac"></p>
+
+<p align="center">
+<img src="docs/add-game.png" width="390" alt="Choose Console Game or Windows Game during Setup">
+<img src="docs/bottles-page.png" width="390" alt="Silvex Bottles page for 32-bit and 64-bit Windows games and apps">
+</p>
+
+<p align="center">
+<img src="docs/graphics-page.png" width="390" alt="Silvex Graphics page">
+<img src="docs/setup-page.png" width="390" alt="Silvex Setup page with Console Game, Windows Game, and About">
+</p>
 
 ## What it does
+
+Now supports **both Console Games and Windows games & apps (`.exe`, 32-bit and 64-bit)** on Apple Silicon Macs:
 
 - **Console Game & Windows Game support.** Choose either a **Console Game** folder/`.exe` or any 32-bit (`i386`) / 64-bit (`x86_64`) **Windows Game** `.exe` from the Setup Wizard, Setup page, Play switcher (**Change Game**), or Sidebar.
 - **Bottles & multi-engine manager.** Isolated Windows prefixes with checksum-verified `EngineManifest` v0 installs, engine switching and rollback, D3DMetal / DXMT / DXVK / VKD3D / WineD3D selection, built-in Windows tools (`winecfg`, `regedit`, `taskmgr`, `cmd`, `control`, `explorer`), per-program launch arguments, standalone `.app` shortcut export, streaming log viewer, presets, and **Engine Diagnostics**.
@@ -47,7 +59,7 @@
 | **Memory** | 16 GB |
 | **macOS** | 26.4 or newer. On macOS 15 to 26.3, Silvex builds an older engine on your Mac, which takes about an hour |
 | **Space** | 2 GB for the engine and 4 GB for shaders, plus your game |
-| **Game** | A compatible console build that you are entitled to use. Silvex has no game files and no links to them. We do not support leaked or pirated copies |
+| **Game** | A compatible console build or any 32-bit / 64-bit Windows `.exe` you are entitled to use. Silvex has no game files and no links to them. We do not support leaked or pirated copies |
 | **Tested on** | One Mac, a MacBook Air M5 with 16 GB. The game itself draws far fewer than 60 frames a second there. [See the measurements](docs/performance.md) |
 
 ## Help
