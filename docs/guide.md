@@ -1,6 +1,24 @@
 # Silvex guide
 
-Everything in detail. For the short version, see the [README](../README.md).
+Everything in detail for **Silvex 3.5.0** (engine `1.3-33`). For the short version, see the [README](../README.md).
+
+## Console Game vs Windows Game
+
+On the **Setup Wizard** (`Add your game`), the **Setup** page, the **Play** page (**Change Game**), and the **Sidebar** (`+ Add a Game…`), choose between two options:
+
+- **Console Game:** select a compatible console game folder or `.exe` to use the full Graphics, Upscaling, Frame Generation, Shaders, Mods, and Saves flow.
+- **Windows Game:** select any supported 32-bit (`i386`) or 64-bit (`x86_64`) Windows `.exe` (`PE32` / `PE32+`) to open it inside an isolated prefix in **Bottles**.
+
+If a selected game sits on an external drive instead of your Mac's internal SSD, Silvex shows an external SSD readiness warning because slower drives can cause stalls and long loads.
+
+## Bottles (Windows `.exe`)
+
+<p align="center"><img src="bottles-page.png" width="480" alt="The Bottles page for 32-bit and 64-bit Windows games and apps"></p>
+
+- **Isolated prefixes & engines:** manage multiple Wine prefixes under `~/Library/Application Support/Silvex/Bottles`, install checksum-verified `EngineManifest` v0 engines (local JSON or URL), switch engines, or roll back.
+- **Allot Storage (`D:`–`Y:`):** attach instant **Folder Drives** or hard-capped **APFS Drives** (`.sparsebundle` via `hdiutil`) with a 2 GB host safety reserve. Drives mount automatically on launch, and removing a Folder Drive never deletes your custom external folder.
+- **Renderer & compatibility:** pick `D3DMetal`, `DXMT`, `DXVK`, `VKD3D`, or `WineD3D`, apply presets (`Default`, `Balanced`, `Max FPS`, `Legacy 32-bit`, `Debug HUD`), choose Windows version (`11`/`10`/`8.1`/`7`), Retina DPI, Virtual desktop, DLL overrides, MetalFX, DXR, Metal 4, Metal HUD, FPS limit, Large Address Aware (32-bit), Advertise AVX, macOS Game Mode wrapper, and optional compatibility shims (`int2e`, `nvapi`, `d3d12-stub`).
+- **Utilities & diagnostics:** launch `winecfg`, `regedit`, `taskmgr`, `cmd`, `control`, `explorer`, run a one-off `.exe`, set per-program launch arguments, stop Wine cleanly (**Stop Wine**), export a standalone `.app` shortcut, inspect the streaming 250-line log viewer, and run **Engine Diagnostics**.
 
 ## Picture settings
 
@@ -17,7 +35,7 @@ Everything in detail. For the short version, see the [README](../README.md).
 **Graphics** also sets the resolution, render scale, sharpness, water, view distance, traffic and crowds. Changes apply the next time you play, except for the upscaler and extra sharpening. The two that matter most for smoothness:
 
 - **Frame rate** is the most frames the game renders each second. **Auto** holds a MacBook Air to 20 in the game world, or 15 with 4x, so heat does not slow it down halfway through. The intro and menus run at 30.
-- **Resolution** offers 1440p and 4K on an M3 Pro or better with 24 GB of memory. The game then uses its larger profile, which needs more memory and runs warmer. **Upscaler mode** sets how large it renders. We have not measured these two in a game yet.
+- **Resolution** offers 1440p and 4K on an M3 Pro or better with 24 GB of memory. The game then uses its larger profile, which needs more memory and runs warmer. **Upscaler mode** sets how large it renders. From 3.5.0, **Display aspect / ultrawide** under **Graphics → More** also adds `16:10` (`1728 × 1080`) and `21:9` (`2560 × 1080` and `3440 × 1440`). We have not formally measured these modes in long play yet.
 - **Render scale** stops at 66% for a 1080p output, or 62% with Ultra water. The game itself cannot start with a larger picture: it runs out of the memory it sets aside for it.
 - **Quick response** shows each real frame at once and predicts the pictures after it, in place of making them between two real frames, which holds the newer one back. It is on with 3x and 4x, and off with 2x, where you can turn it on. A prediction can be wrong for a moment, for example at the edge of something that turns. Turn it off if you prefer cleaner edges to quicker controls.
 - **Frame generation** is how many frames you see for each rendered one. 20 rendered at 2x shows up to 40, and at 3x up to 60. 3x and 4x can smear fast motion, and have not been tested in long play. Each made frame shows the moment it is on your screen for, and text and the map stay whole.
@@ -33,6 +51,9 @@ Also on that page:
 - **Picture fixes** are steadier thin edges, smoother light, and reflections on car glass without blocks. They cost frames, so they are off unless you turn them on.
 - **How frames are made** chooses the method for generated frames. **Smart** is the default. The other three are there if you see trails or tearing. Before M5, all four are Apple's MetalFX.
 - **Screen effects** turns blur, dark corners and heat haze on or off. Motion blur is off by default, because it smears generated frames. **Richer trees and grass** and **Richer light and surfaces** go above the game's own picture, and cost frames.
+- **Scenery flicker fix** and **Brighter shadows** (under **Graphics → More** from 3.5.0): **Scenery flicker fix** waits for culling to settle before drawing (`SVX_WAIT_FOR_CULL=1`), and **Brighter shadows** raises the ambient shadow floor (`SVX_AMBIENT_FLOOR=0.34`, `SVX_AMBIENT_REFLECT_FLOOR=0.22`) for scenes that look too dark.
+- **16 GB & M5 Air tuning (3.5.0):** all `<= 16 GB` Macs automatically use lower-contention compiler/worker caps, Apple M5 (`1010`) 16 GB Macs auto-select the `m5-16gb-air` profile, M3/M4 (`1009`) Macs keep the alias-visibility safeguard enabled, and **Steady play** reacts faster when memory runs short (`35 s` normal, `10 s` under severe pressure).
+- **Hide the launcher window:** press `⌘H` (**Silvex → Hide Silvex**) while playing.
 
 <p align="center"><img src="graphics-page.png" width="480" alt="The Graphics page with the preset picker and picture settings"></p>
 
@@ -46,7 +67,7 @@ Also on that page:
 
 ### Share your graphics
 
-**Graphics → Share settings** shows your code, such as `K7M2QX`. **Copy Code** copies it. On the other Mac, **Enter Code…** shows what it changes and asks before it does, and one click undoes it.
+**Graphics → Overview → Enter Code…** (or search `Enter Code` with `⌘K`) lets you paste a settings code. **Graphics → Share settings** shows your code, such as `K7M2QX`, with **Copy Code**. On the other Mac, **Enter Code…** shows what it changes and asks before it does, and one click undoes it.
 
 A preset, Long session or Sharp ray tracing is six characters, also with one more change. Each further change adds two or three. The code holds the settings themselves, so it needs no account and no internet, and there is nothing about you, your game or your Mac in it. Codes from 2.0 still work.
 
@@ -60,7 +81,7 @@ Smooth 1080 on a fanless MacBook Air M5 with 16 GB, once it was warm. The first 
 | Story scenes, 1.1 | About 19.5 | About 39 |
 | Open world, 1.1 | 11 to 16 | 22 to 31 |
 
-On a hot MacBook Air M5 at 4x, Long session gave 9.5 rendered FPS where the earlier Smooth 1080 gave 8.3, with about 20% less graphics energy for each frame and 54 FPS on screen. Those runs used engine 1.3-13 with 45% render scale. Versions 2.2 to 2.4 as a whole have not been measured in the game yet.
+On a hot MacBook Air M5 at 4x, Long session gave 9.5 rendered FPS where the earlier Smooth 1080 gave 8.3, with about 20% less graphics energy for each frame and 54 FPS on screen. Those runs used engine 1.3-13 with 45% render scale. Versions 2.2 to 3.5.0 as a whole have not been measured in long play yet.
 
 It is not a steady 60. The game's own work on the CPU is the main limit outdoors. The game uses about 11 GB of memory, so close other large apps on a 16 GB Mac.
 
@@ -152,6 +173,10 @@ A new game compiles thousands of shaders on its first run, and new places can ad
 - Saves are in `~/Library/Application Support/Silvex/Saves`. The first time you play after updating from 1.0, Silvex copies your saves there and leaves the originals in the old engine folder. Keep it until you have loaded a save.
 - The picture on the Play page is a frame from your last session. It stays on your Mac, and you can turn it off in **Graphics**.
 - Removing a game from Silvex leaves its files alone.
+
+## About Silvex
+
+Open **Setup → About Silvex** (also searchable with `⌘K`) to see the app version, chip, memory, macOS version, runtime status, open-source license (`GPL-3.0-or-later`), and GitHub link.
 
 ## Uninstall
 

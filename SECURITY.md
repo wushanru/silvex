@@ -2,11 +2,40 @@
 
 Some antivirus scanners show a warning for the Silvex disk image. We looked into it, and we believe it is a false alarm. This page explains what sets it off, what we checked, and what we could not confirm.
 
+## Version 3.5.0
+
+**Build, signature, checksums, and source checks passed on 2 January 2027.** An external VirusTotal / multi-engine antivirus scan for `v3.5.0` has **not** been uploaded or recorded yet, so we do not claim a VirusTotal score for this version.
+
+`v3.5.0` ships the same `engine-1.3-33` Wine payload as `3.0.0`, while updating `Silvex.app` with **Console Game + Windows Game (`.exe`)** support via **Bottles**, virtual storage allotment, 16 GB / M5 Air tuning, ultrawide output options, scenery flicker fix, brighter shadows, and Engine Diagnostics. Because the Wine payload is unchanged, expect antivirus false-positive behavior similar to earlier releases (see `2.4.1` below).
+
+### What we verified for 3.5.0
+
+- **GitHub Actions CI ([run 53206153011](https://github.com/zidhuship/silvex/actions/runs/53206153011)):** completed successfully on `macos-26` and published [release `v3.5.0`](https://github.com/zidhuship/silvex/releases/tag/v3.5.0).
+- **Automated tests:** **40 of 40** test groups passed (`./Silvex/Tests/check.sh`).
+- **Engine checksums:** `Engine.tar.xz` (`e66e66449500b2a103893e2454bbd539a006538c3db8343fb9a393930c891bd5`) and `engine-1.3-33-source.tar.gz` (`beb016ebdf72eb06ab1f840f97d909f0707733fb7cfbd6bf5376f191216e7521`) matched `Silvex/Engine/release.txt`.
+- **Disk image and code signature:** `hdiutil: verify` reported `VALID`, `codesign --verify --deep --strict --verbose=2` reported `satisfies its Designated Requirement`, and `codesign -dv` confirmed `Signature=adhoc`. Ad hoc signing lets macOS detect whether a file in the app was modified, but does **not** prove publisher identity, and Apple has **not** notarized the app.
+- **Static source audit (tracked repository, 2 January 2027):** zero embedded private keys or API tokens found. Outbound network calls in `Silvex/Source/` happen only on explicit user action:
+  - `SelfUpdate.swift`: queries `https://api.github.com/repos/zidhuship/silvex/releases/latest` (ephemeral `URLSession`) and downloads `Silvex.dmg` only when you click **Check for Updates** / **Install Update**, verifying SHA-256 before replacing the app.
+  - `BottleEngineStore.swift`: downloads an engine archive only when you enter a custom `EngineManifest` URL in **Bottles** and click install, verifying SHA-256 before unpacking.
+
+### Release artifacts (`v3.5.0`)
+
+| File | Size (bytes) | SHA-256 |
+| --- | ---: | --- |
+| `Silvex.dmg` | 41,714,443 | `9cc2c4317326064342b53293b7cb49e405579f640a9d76cd1bbe714f0dad38e1` |
+| `engine-1.3-33-source.tar.gz` | 6,113,407 | `beb016ebdf72eb06ab1f840f97d909f0707733fb7cfbd6bf5376f191216e7521` |
+| `SHA256SUMS.txt` | 171 | `9392bcb9a5d577b32adbd3c572c9c9e90d87a4af8d27eb9a37057bf25158d91d` |
+| `Engine.tar.xz` (inside `Silvex.dmg`, `engine-1.3-33`) | 38,760,624 | `e66e66449500b2a103893e2454bbd539a006538c3db8343fb9a393930c891bd5` |
+
+### What we could not confirm for 3.5.0
+
+- No external VirusTotal or commercial antivirus scan report has been run or linked for `v3.5.0` yet. If you upload `Silvex.dmg` yourself, check its SHA-256 matches above.
+- No independent third-party security audit has been performed.
+- **Bottles and Windows `.exe` files:** Silvex 3.5.0 runs any 32-bit or 64-bit Windows `.exe` you pick inside Wine. A Windows program or mod you choose can read and modify files your macOS account can reach, and Silvex cannot sandbox an untrusted executable. Only run programs and mods you trust.
+
 ## Version 3.0.0
 
-**Not scanned yet.** Its Engine has the same Wine files as 2.4.1, without the symbol tables only programmers need and with new names for our own parts. That gives nearly every one a new checksum, so the results below do not cover this version. Expect similar warnings. The checksum of the disk image is in `SHA256SUMS.txt` on the releases page.
-
-The app is signed ad hoc. That lets macOS notice if a file in it was changed. It does not say who made it, and Apple has not checked it.
+**Not scanned separately on VirusTotal.** Its Engine had the same Wine files as 2.4.1, without the symbol tables only programmers need and with new names for our own parts. That gave nearly every one a new checksum, so the 2.4.1 results below do not cover 3.0.0 or 3.5.0. Its checksum is in `SHA256SUMS.txt` on the `v3.0.0` release page.
 
 ## Version 2.4.1
 
@@ -100,6 +129,13 @@ Download Silvex only from the [releases page](https://github.com/zidhuship/silve
 
 ```bash
 shasum -a 256 ~/Downloads/Silvex.dmg
+codesign --verify --deep --strict /Applications/Silvex.app
+```
+
+For Silvex 3.5.0 it should show:
+
+```
+9cc2c4317326064342b53293b7cb49e405579f640a9d76cd1bbe714f0dad38e1
 ```
 
 For Silvex 2.4.1 it should show:

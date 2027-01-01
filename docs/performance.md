@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. Version 3.0.0 includes engine 1.3-33. Since 1.3-29 the engine has Fine detail, HDR with 3x and 4x, and Quick response with 2x and 3x. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 3.5.0 includes engine 1.3-33. Since 1.3-29 the engine has Fine detail, HDR with 3x and 4x, and Quick response with 2x and 3x. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 
@@ -25,6 +25,16 @@ This page describes the engine that comes with Silvex 1.1 and later. Version 3.0
 2. MetalFX Temporal rebuilds it at 1920 × 1080 from several frames.
 3. Frame generation makes the pictures in between, from the motion the game reports.
 4. MetalFX Spatial enlarges the result to every pixel of the display. This is **Sharp full screen** in Graphics. With it off, macOS stretches 1080 lines over the display.
+
+## What changed in 3.5.0
+
+Launcher and launch-script tuning on top of engine `1.3-33`. **These 3.5.0 defaults have not been formally re-measured in long play yet.**
+
+- **Universal `<= 16 GB` Apple Silicon caps:** lower-contention worker, compiler, and heap settings (`SVX_MSC_WORKERS=3`, `SVX_PREWARM_JOBS=4`, `SVX_SUBRENDER_WORKERS=6`, `SVX_HEAP_SYNC_THREADS=2`, `SVX_HEAP_FAST_SKIP=1`, `SVX_ELASTIC_STREAM_BUDGET=1`, `SVX_ELASTIC_CUT_MB=768`, `SVX_METAL_BUF_HEAP_MB=64`, `SVX_GRAPHICS_BUDGET_MS=250`, `SVX_COMPUTE_BUDGET_MS=250`, `SVX_EARLY_CACHED=1`, `SVX_METAL_CUT_WAITS=1`, `SVX_METAL_HITCH_MS=0`).
+- **Apple M5 (`1010`) 16 GB Air profile:** automatically selects `SVX_SET=m5-16gb-air`, sets `SVX_MTL4_QUEUE_RECOVERY=1` and `SVX_METALFX_FG_HITCH_SKIP=1`, uses `SVX_METALFX_FG_FLOW_DIV=4` and `SVX_LAMP_SHADOWS=2/33.3` on Smooth 1080 and Low Memory, and caps `SVX_DSTORAGE_MEMCACHE_MB=256` on Low Memory.
+- **Apple M3/M4 (`1009`) stability:** sets `SVX_MTL4_ALIAS_VISIBILITY=0`.
+- **Steady Play memory response:** `35 s` normal low-memory step-down and `10 s` emergency step-down under severe pressure (`pressed && free < 5%`).
+- **Display & image options:** `16:10` (`1728x1080`) and `21:9` (`2560x1080`, `3440x1440`) outputs, **Scenery flicker fix** (`SILVEX_FLICKER_FIX=1`), and **Brighter shadows** (`SILVEX_BRIGHT_SHADOWS=1`).
 
 ## What changed in 2.4
 
@@ -213,7 +223,7 @@ Native 40 is 6, Quality 1080 is 8, Detail 1080 is 9 and Low Memory is 10. Those 
 
 | Variable | Values | Meaning |
 | --- | --- | --- |
-| `SILVEX_OUTPUT` | `1280x720`, `1664x936`, `1920x1080`, `2560x1440`, `3840x2160` | Output size. The last two run the game with the engine's larger profile and are meant for an M3 Pro or better with 24 GB. We have not measured them in a game |
+| `SILVEX_OUTPUT` | `1280x720`, `1664x936`, `1728x1080`, `1920x1080`, `2560x1080`, `2560x1440`, `3440x1440`, `3840x2160` | Output size. Includes `16:10` and `21:9` ultrawide modes from 3.5.0. 1440p and 4K run the game with the engine's larger profile and are meant for an M3 Pro or better with 24 GB. We have not measured them in a game |
 | `SILVEX_UPSCALER_MODE` | `quality`, `balanced`, `performance` | Render size at 1440p and 4K: 67, 58 or 50%. `balanced` by default. `SILVEX_SCALE` wins over it |
 | `SILVEX_DSTORAGE_MEMCACHE_MB` | 1 to 8192 | Game files kept in memory at 1440p and 4K. 256 below 34 GB of memory, 1024 above |
 | `SILVEX_SCALE` | 40 to 100 | Render scale in percent. Held to what the game can start with: 66 at 1080p, 76 at 936p and 100 at 720p, or 62, 71 and 92 with Ultra water *(measured)*. 100 at 1440p and 66 at 4K, the engine's own limit |
@@ -235,6 +245,8 @@ Native 40 is 6, Quality 1080 is 8, Detail 1080 is 9 and Low Memory is 10. Those 
 | `SILVEX_RAYS` | 0, 1 | Hardware ray tracing. 0 by default. The engine caps its position pool at 256 MB below 24 GB of memory. Its shaders are made once and kept beside the others |
 | `SILVEX_PLANTS`, `SILVEX_LIGHTING` | 0, 1 | Levels above the game's own. 0 by default |
 | `SILVEX_TITLE` | Text | The name in the game window's title bar |
+| `SILVEX_FLICKER_FIX` | 0, 1 | Waits for culling before draw (`SVX_WAIT_FOR_CULL=1`) to reduce distant scenery flicker |
+| `SILVEX_BRIGHT_SHADOWS` | 0, 1 | Raises ambient shadow floors (`SVX_AMBIENT_FLOOR=0.34`, `SVX_AMBIENT_REFLECT_FLOOR=0.22`) |
 | `SILVEX_AUDIO_CUSHION_MS` | 0, 10 to 100 | Sound buffer. 60 by default |
 
 With ray tracing on, the engine keeps a copy of the game's triangles. From engine 1.3-26 on, an M5 makes many of these copies in one step. For 90 shapes of 513 triangles on a MacBook Air M5, that took 18 µs of graphics time in place of 55, and 7 µs of processor time in place of 45, with the same result to the byte. That is a small part of a frame, and it has not been measured in a game. `SVX_RT_POS_TILES=0` turns it off.

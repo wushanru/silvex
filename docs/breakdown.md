@@ -5,7 +5,7 @@ In December 2026, security writers looked at Silvex and asked fair questions abo
 ## The short version
 
 - Silvex has no password prompt, no background service, no analytics and no game files.
-- The launcher connects to the internet in one case only: when you click **Check for Updates** or **Install Update**. Until version 2.3 it could not connect at all.
+- The launcher connects to the internet only on your click: **Check for Updates**, **Install Update**, or when you paste a custom `EngineManifest` URL in **Bottles** and click install. Until version 2.3 it could not connect at all.
 - Apple has **not** notarized Silvex. The warning macOS shows is correct, not a mistake.
 - The fake game download in the news is a different thing, from a different website. Only download Silvex from [this project's releases](https://github.com/zidhuship/silvex/releases).
 
@@ -20,8 +20,8 @@ Gridinsoft tested version 1.2.3 without an internet connection and published an 
 | An ad hoc signature, with no Apple Team ID | True. An ad hoc signature shows whether a file inside the app was changed. It does **not** prove who made it |
 | Not notarized, so macOS blocks the first start | True. Notarization needs a paid Apple developer account, which this project does not have |
 | Text about Downloads, Documents and Desktop in the app's settings | macOS shows that text when an app opens a file in one of those folders. Silvex needs it because that is where most people keep their game. It does not search those folders |
-| No password prompt, no Full Disk Access request, nothing added to LaunchAgents or LaunchDaemons | True, and still so in 2.0 |
-| A renamed text file was refused as a game | True. Silvex checks the header of the program you choose |
+| No password prompt, no Full Disk Access request, nothing added to LaunchAgents or LaunchDaemons | True for 1.2.3, and still true in 3.5.0 |
+| A renamed text file was refused as a game | True. Silvex checks the PE header of the program you choose (from 3.5.0, **Console Game** validates console builds while **Windows Game** accepts 32-bit `i386` and 64-bit `x86_64` Windows `.exe` files into **Bottles**) |
 | They could not say what Silvex does online | A fair limit of an offline test. [The answer is below](#does-it-send-anything) |
 | A program run through Wine can reach files on your Mac | True, and the most important point on this page. [More below](#the-real-risk) |
 
@@ -43,9 +43,9 @@ If you ran something from another site, that is not Silvex, and removing Silvex 
 
 ## The engine file
 
-`Engine.tar.xz` holds the Silvex Engine: our game loader and graphics bridge, together with Wine and a few open source libraries. [NOTICE](../NOTICE) names each of them with its license. The source is in the [engine branch](https://github.com/zidhuship/silvex/tree/engine), and the source of each released engine is on the [releases page](https://github.com/zidhuship/silvex/releases).
+`Engine.tar.xz` holds the Silvex Engine (`engine-1.3-33` in Silvex 3.5.0): our game loader and graphics bridge, together with Wine and a few open source libraries. [NOTICE](../NOTICE) names each of them with its license. The source is in the [engine branch](https://github.com/zidhuship/silvex/tree/engine), and the source of each released engine is on the [releases page](https://github.com/zidhuship/silvex/releases).
 
-Silvex compares the file with the checksum in `Engine.txt`, then unpacks it to `~/Library/Application Support/Silvex/Engines`. Apple's Game Porting Toolkit is not included, because only Apple may hand it out.
+Silvex compares the file with the checksum in `Engine.txt`, then unpacks it to `~/Library/Application Support/Silvex/Engines`. **Bottles** prefixes live under `~/Library/Application Support/Silvex/Bottles`, with optional **Folder Drives** or APFS `.sparsebundle` **APFS Drives** you allot. Apple's Game Porting Toolkit is not included, because only Apple may hand it out.
 
 You can list what is in it without running anything:
 
@@ -55,7 +55,7 @@ tar -tJf /Applications/Silvex.app/Contents/Resources/Engine.tar.xz | less
 
 ## Does it send anything
 
-- **The launcher:** nothing about you. **Check for Updates** asks `api.github.com` for the newest release, and **Install Update** downloads `Silvex.dmg` from this project on GitHub. Both need your click. The request says "Silvex" and nothing else, though GitHub sees your IP address as any website does. The download is compared with the checksum GitHub lists before anything is replaced. That proves it is the file on GitHub, not who made it.
+- **The launcher:** nothing about you. **Check for Updates** asks `api.github.com` for the newest release, and **Install Update** downloads `Silvex.dmg` from this project on GitHub. Installing a custom **EngineManifest** URL in **Bottles** downloads only from the URL you enter and checks its SHA-256 before unpacking. Every one of these needs your click. The update request says "Silvex" and nothing else, though GitHub sees your IP address as any website does. Downloads are compared with their SHA-256 checksums before anything is replaced or unpacked. That proves the file matches what was listed, not who made it.
 - **The game:** the engine answers a game's Windows network calls as if the network cable were unplugged. Only connections inside your own Mac work. **Mods are not covered by this**: a mod you add can use the internet.
 - **On macOS 15 to 26.3:** the ready-built engine needs macOS 26.4, so there Silvex downloads source code and build tools to build an older one. It asks before it starts.
 
@@ -67,16 +67,17 @@ lsof -nP -i -a -p "$(pgrep -x Silvex)"
 
 ## The real risk
 
-Silvex runs a Windows program that **you** choose, and that program can read and change files your account can reach. The network block is made for games. It is not a security wall against a harmful program.
+Silvex runs a console build or Windows `.exe` program that **you** choose (including inside **Bottles** from 3.5.0), and that program can read and change files your account can reach. The network block is made for console games. It is not a security wall against a harmful program.
 
-So the question is less "is Silvex safe" than "where did this game copy come from". Use only your own copy of a game you are entitled to. If somebody sends you Silvex and a game together, do not run it.
+So the question is less "is Silvex safe" than "where did this game copy come from". Use only your own copy of a game or app you are entitled to. If somebody sends you Silvex and a game together, do not run it.
 
 ## Check your download
 
-Each release lists its checksums in `SHA256SUMS.txt`. Compare them with your file:
+Each release lists its checksums in `SHA256SUMS.txt`. From version 2.4.0 on, GitHub Actions builds `Silvex.dmg`, runs `codesign --verify --deep --strict --verbose=2`, and confirms `Signature=adhoc` before publishing. Compare the checksum with your file:
 
 ```bash
 shasum -a 256 ~/Downloads/Silvex.dmg
+codesign --verify --deep --strict /Applications/Silvex.app
 ```
 
 See how the app is signed:

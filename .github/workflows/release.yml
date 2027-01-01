@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Tests Silvex on every push. A tag such as v2.4.0 also builds the disk image and publishes the release.
+# Tests Silvex on every push. A tag such as v3.5.0 also builds the disk image and publishes the release.
 name: Silvex
 on:
   push:

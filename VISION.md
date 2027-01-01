@@ -19,9 +19,10 @@ Silvex wants to be a simple way to play a game you own on an Apple Silicon Mac. 
 
 ## Where we are today
 
-- It works, but it is not finished. Expect bugs.
+- Version **3.5.0** supports both **Console Games** and **32-bit / 64-bit Windows games & apps (`.exe`)** through **Bottles**, with virtual storage allotment, 16 GB / M5 Air tuning, ultrawide output modes, scenery flicker fix, brighter shadows, and Engine Diagnostics.
+- It works, but it is not finished. Expect bugs, and not every Windows title works yet.
 - On a MacBook Air the game itself draws far fewer than 60 pictures a second. The rest are made by the engine.
-- Some new parts, such as the upscalers, mods and Steam Link, have not been measured in a game yet.
+- Some newer parts, such as the upscalers, mods, Steam Link, ultrawide modes, and 3.5.0 tuning defaults, have not been formally measured in long play yet.
 
 ## Why is the DMG not signed?
 
@@ -45,7 +46,7 @@ We did not put any malware in it. But you should not believe that only because w
 **Reasons to worry**
 
 - Apple has not checked it.
-- Some antivirus scanners show a warning. Version 3.0.0 is not scanned yet. For version 2.4.1 it is [2 of 43](https://www.virustotal.com/gui/file/a0d502cdafdd5f75fec9a1380807a7e680e0f7b169a3948b9e6a770deaf9100d), with 20 more that gave no answer. For 2.4.0 it was [4 of 60](https://www.virustotal.com/gui/file/1df1b74e40d87866e8853efb9445c3f322043fe5270ca693ef959b71d0289f66), and for 2.0 it was 7 of 59. We found [one small Wine tool](SECURITY.md) that set off warnings and left it out of 2.4.1. Other ordinary Wine files still set some off, and we keep those because games may need them. We think these are false alarms, but only the antivirus companies can confirm that.
+- Some antivirus scanners show a warning. Version **3.5.0** has passed our automated CI tests (40/40), SHA-256 verification, ad hoc signature verification, and local static source audit, but **no external VirusTotal scan has been uploaded or recorded for 3.5.0 yet** ([details](SECURITY.md)). For version 2.4.1 it is [2 of 43](https://www.virustotal.com/gui/file/a0d502cdafdd5f75fec9a1380807a7e680e0f7b169a3948b9e6a770deaf9100d), with 20 more that gave no answer. For 2.4.0 it was [4 of 60](https://www.virustotal.com/gui/file/1df1b74e40d87866e8853efb9445c3f322043fe5270ca693ef959b71d0289f66), and for 2.0 it was 7 of 59. We found [one small Wine tool](SECURITY.md) that set off warnings and left it out of 2.4.1. Other ordinary Wine files still set some off, and we keep those because games may need them. We think these are false alarms, but only the antivirus companies can confirm that.
 - Nobody independent has audited it.
 - The engine is built on the maker's own Mac, not in public. You can read its source, but nobody else has yet confirmed that the ready-built file matches it.
 - Silvex runs Windows programs. A bad game copy or a bad mod can read and change your files. Silvex cannot protect you from that.
@@ -56,7 +57,7 @@ We did not put any malware in it. But you should not believe that only because w
 - The source code of the app and the engine is public.
 - From version 2.4.0 on, GitHub builds the disk image from this code, and anyone can read [the log](https://github.com/zidhuship/silvex/actions). The engine inside is added ready built, and its checksum is compared.
 - Silvex asks for no password and adds nothing that keeps running in the background.
-- It goes online only when you click **Check for Updates** or **Install Update**. On macOS older than 26.4, setup also downloads source code and build tools, and asks first.
+- It goes online only when you click **Check for Updates**, **Install Update**, or install a custom **EngineManifest** URL you entered in **Bottles**. On macOS older than 26.4, setup also downloads source code and build tools, and asks first.
 - The engine stops the game from using the internet. Mods are not covered.
 
 More detail: [What is inside Silvex](docs/breakdown.md) and [Is Silvex safe?](SECURITY.md)

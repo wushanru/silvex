@@ -286,6 +286,6 @@ extension Store {
         if next != logLines { logLines = next }
         if tracking || installing, Date().timeIntervalSince(logSaved) > 20 { logSaved = Date(); log.save() }
     }
-    private static let exampleLog = ["Game, 2026-01-01 12:00","Silvex 3.0.0, engine 1.3-33","MacBook Air, Apple M5, 16 GB, macOS 27.2.0","Smooth 1080, 864 × 480 to 1080p, 4x frames, limit auto (15)",
+    private static let exampleLog = ["Game, 2026-01-01 12:00","Silvex 3.5.0, engine 1.3-33","MacBook Air, Apple M5, 16 GB, macOS 27.2.0","Smooth 1080, 864 × 480 to 1080p, 4x frames, limit auto (15)",
                                      "12:00:04  INFO engine::audio: sound ready, 48000 Hz","12:00:05  INFO engine::metal: frame summary gpu_errors=0","Session ended after 42 min 10 s"]
 }
